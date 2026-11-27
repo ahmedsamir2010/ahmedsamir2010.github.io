@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفرق بين Power Query و DAX (بمثال واحد) | أحمد سمير</title>
+<meta name="description" content="إيه الفرق بين Power Query و DAX؟ مقارنة بسيطة بجدول ومثالين، وقاعدة قرار تخليك تعرف تحط كل شغل في مكانه الصح.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html">
+<meta name="theme-color" content="#3B5364">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="أحمد سمير">
+<meta property="og:title" content="الفرق بين Power Query و DAX (بمثال واحد)">
+<meta property="og:description" content="إيه الفرق بين Power Query و DAX؟ مقارنة بسيطة بجدول ومثالين، وقاعدة قرار تخليك تعرف تحط كل شغل في مكانه الصح.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"الفرق بين Power Query و DAX (بمثال واحد)",
+  "description":"إيه الفرق بين Power Query و DAX؟ مقارنة بسيطة بجدول ومثالين، وقاعدة قرار تخليك تعرف تحط كل شغل في مكانه الصح.",
+  "inLanguage":"ar",
+  "datePublished":"2026-11-27",
+  "dateModified":"2026-11-27",
+  "author":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "publisher":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html"},
+  "image":"https://ahmedsamir2010.github.io/assets/img/og.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الرئيسية",
+   "item": "https://ahmedsamir2010.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "المدونة",
+   "item": "https://ahmedsamir2010.github.io/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "الفرق بين Power Query و DAX (بمثال واحد)",
+   "item": "https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../" aria-label="أحمد سمير">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>أحمد سمير<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="../#courses">كورساتي</a>
+      <a href="../#quiz">اختبر معلوماتك</a>
+      <a class="is-active" href="./">المدونة</a>
+      <a href="../tools.html">أدواتي</a>
+      <a href="../#contact">تواصل</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../en/blog/power-query-vs-dax.html" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">احجز مكانك</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../en/blog/power-query-vs-dax.html" hreflang="en" lang="en">English</a>
+        <a href="../#courses">كورساتي</a>
+        <a href="../">الرئيسية</a>
+        <a href="./">كل المقالات</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap" style="max-width:760px">
+      <p class="crumbs"><a href="../">الرئيسية</a> / <a href="./">المدونة</a> / DAX</p>
+      <h1>الفرق بين Power Query و DAX (بمثال واحد)</h1>
+      <div class="article__meta">
+        <span>أحمد سمير</span><i></i>
+        <time datetime="2026-11-27">27 نوفمبر 2026</time><i></i>
+        <span>قراءة 6 دقايق</span><i></i>
+        <span>DAX</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <article class="article">
+
+        <p>أكتر سؤال بيتكرر: أعمل ده في Power Query ولا DAX؟ والخلط بينهم هو سبب أغلب الملفات اللي بتتعب وبتفتح ببطء.</p>
+        <p>القاعدة في سطر واحد: <strong>Power Query بتشتغل قبل ما البيانات تدخل، وDAX بيشتغل بعد ما البيانات دخلت.</strong></p>
+
+        <h2>الفرق في جدول</h2>
+        <table>
+          <thead><tr><th></th><th>Power Query</th><th>DAX</th></tr></thead>
+          <tbody>
+            <tr><td>مكانه</td><td>قبل التحميل، على مستوى الأعمدة والصفوف</td><td>بعد التحميل، على مستوى الموديل</td></tr>
+            <tr><td>لغته</td><td>خطوات مسجلة (M) بتتكرر بنفس الترتيب</td><td>معادلات بتتحسب وقت العرض</td></tr>
+            <tr><td>بيتحسب امتى</td><td>وقت Refresh</td><td>وقت فتح الصفحة وتغيير الفلتر</td></tr>
+            <tr><td>بيأثر على حجم الملف</td><td>أيوه، بيقلل الحجم لو شلت أعمدة وصفوف</td><td>الـ Measures لأ، الأعمدة المحسوبة أيوه</td></tr>
+            <tr><td>أشهر استخدام</td><td>تنضيف، دمج، تغيير شكل، توحيد صيغ</td><td>مجاميع، نسب، ترتيب، مقارنة بفترة</td></tr>
+          </tbody>
+        </table>
+
+        <h2>مثال 1: توحيد 12 ملف شهري → Power Query</h2>
+        <p>عندك 12 ملف، كل واحد فيه أعمدة الشهور جنب بعض (يناير، فبراير، مارس…). عايز تحلل، ومحتاج الشهور تبقى صفوف مش أعمدة.</p>
+        <p>ده شغل Power Query: استيراد من الفولدر ← Unpivot للأعمدة ← تغيير نوع التاريخ ← إزالة الأعمدة الزيادة. بعد كده أي شهر جديد تحطه في الفولدر، وتضغط Refresh.</p>
+        <p>لو حاولت تعملها بـ DAX، هتكتب معادلة طويلة، وهتفضل تعدّلها كل مرة، والملف هيبقى أتقل.</p>
+
+        <h2>مثال 2: نسبة النمو مقارنة بالشهر السابق → DAX</h2>
+        <pre><code>Sales Growth % =
+DIVIDE(
+    [Total Sales] - CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH)),
+    CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH))
+)</code></pre>
+        <p>ليه هنا DAX؟ لأن الرقم لازم يتغير مع الفلتر: لو المستخدم اختار منطقة معينة أو منتج، النسبة لازم تتحسب على الفلتر ده. Power Query مش عنده فكرة عن الفلاتر - بيجهّز بيانات ثابتة قبل ما الصفحة تفتح.</p>
+
+        <h2>قاعدة القرار</h2>
+        <ul>
+          <li>الشغل على <strong>صفوف وأعمدة</strong> (تنضيف، دمج، تغيير شكل، توحيد) → <strong>Power Query</strong>.</li>
+          <li>الشغل على <strong>تجميع وحساب</strong> (مجموع، نسبة، ترتيب، مقارنة بفترة) → <strong>DAX</strong>.</li>
+          <li>لو القيمة <strong>ثابتة لكل صف</strong> ومش بتتأثر بالفلتر → عمود في Power Query.</li>
+          <li>لو القيمة <strong>بتتغير مع الفلتر</strong> → Measure في DAX.</li>
+        </ul>
+
+        <h2>أخطاء شائعة</h2>
+        <ul>
+          <li><strong>تنضيف بـ DAX:</strong> عمود محسوب بيعمل Trim وتغيير نوع، والملف بيكبر. مكانها Power Query.</li>
+          <li><strong>محاولة عمل Measure في Power Query:</strong> مش ممكن، لأن PQ مش بيعرف الفلتر.</li>
+          <li><strong>آلاف الـ Calculated Columns:</strong> كل واحدة بتتخزن في الملف. أغلبها المفروض Measures.</li>
+          <li><strong>تنضيف بإيدك كل شهر:</strong> لو بتعمل نفس الخطوات كل مرة، دي إشارة إنها لازم تتحول لـ Query.</li>
+        </ul>
+
+        <h2>الخلاصة</h2>
+        <p>Power Query بيجهّز الأرض، وDAX بيبني عليها. لو حسّيت إنك بتصلّح نفس المشكلة كل شهر، الحل في Power Query. ولو حسّيت إن الرقم مش بيتحرك مع الفلتر، الحل في DAX.</p>
+
+        <div class="cta-box">
+          <h3>عايز تمشي الخطة دي بالترتيب؟</h3>
+          <p>الكورس بياخدك من أول خطوة لحد المشروع الكامل، بملفات تمرين وشرح خطوة بخطوة.</p>
+          <a class="btn btn--sky" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">اعرف تفاصيل الكورس</a>
+        </div>
+
+        <div class="read-next">
+          <strong>اقرأ كمان</strong>
+          <a href="power-bi-in-30-days.html">إزاي تتعلم Power BI من الصفر في 30 يوم</a>
+          <a href="vlookup.html">شرح VLOOKUP خطوة بخطوة</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>أحمد سمير<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+      </div>
+      <nav class="foot-links" aria-label="روابط الفوتر">
+        <a href="../">الرئيسية</a>
+        <a href="./">المدونة</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+        <a href="https://www.youtube.com/@ahmedsamir00003" target="_blank" rel="noopener">يوتيوب</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>© <span data-year>2026</span> أحمد سمير. كل الحقوق محفوظة.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

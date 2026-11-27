@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدونة Excel و Power BI: شروحات عملية بالعربي | أحمد سمير</title>
+<meta name="description" content="مقالات في Excel و Power Query و DAX و Power BI: شرح خطوة بخطوة، أمثلة عملية، وحلول للمشاكل اللي بتقابلك في الشغل.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/blog/">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/">
+<meta name="theme-color" content="#3B5364">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="أحمد سمير">
+<meta property="og:title" content="المدونة | أحمد سمير - Excel و Power BI">
+<meta property="og:description" content="شرح Excel و Power Query و DAX و Power BI، خطوة بخطوة.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/blog/">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Blog",
+  "name":"مدونة أحمد سمير",
+  "inLanguage":"ar",
+  "url":"https://ahmedsamir2010.github.io/blog/",
+  "author":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "blogPost":[
+    {"@type":"BlogPosting","headline":"شرح VLOOKUP: خطوة بخطوة + الأخطاء اللي بتقابلك","url":"https://ahmedsamir2010.github.io/blog/vlookup.html","datePublished":"2026-11-27"},
+    {"@type":"BlogPosting","headline":"إزاي تتعلم Power BI من الصفر في 30 يوم","url":"https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html","datePublished":"2026-11-27"},
+    {"@type":"BlogPosting","headline":"الفرق بين Power Query و DAX","url":"https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html","datePublished":"2026-11-27"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الرئيسية",
+   "item": "https://ahmedsamir2010.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "المدونة",
+   "item": "https://ahmedsamir2010.github.io/blog/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../" aria-label="أحمد سمير - الصفحة الرئيسية">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>أحمد سمير<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="../#courses">كورساتي</a>
+      <a href="../#quiz">اختبر معلوماتك</a>
+      <a class="is-active" href="./">المدونة</a>
+      <a href="../tools.html">أدواتي</a>
+      <a href="../#contact">تواصل</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../en/blog/index.html" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">احجز مكانك</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../en/blog/index.html" hreflang="en" lang="en">English</a>
+        <a href="../#courses">كورساتي</a>
+        <a href="../#quiz">اختبر معلوماتك</a>
+        <a href="../">الرئيسية</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">الرئيسية</a> / المدونة</p>
+      <h1>المدونة</h1>
+      <p class="lead">كل مقال بيجاوب على سؤال واحد بيدور عليه الناس في الشغل. الشرح بالكتابة، والأمثلة من ملفات حقيقية.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="posts">
+        <article class="card post-card" data-reveal>
+          <div class="post-card__meta"><time datetime="2026-11-27">27 نوفمبر 2026</time><i></i><span>8 دقايق</span><i></i><span>Excel</span></div>
+          <h3><a href="vlookup.html">شرح VLOOKUP خطوة بخطوة + الأخطاء اللي بتقابلك</a></h3>
+          <p>الصيغة، المعاملات الأربعة، مثال عملي، وليه بتطلعلك #N/A - وكمان امتى تسيبها وتستخدم XLOOKUP.</p>
+          <a class="more" href="vlookup.html">اقرأ المقال</a>
+        </article>
+
+        <article class="card post-card" data-reveal data-reveal-delay="100">
+          <div class="post-card__meta"><time datetime="2026-11-27">27 نوفمبر 2026</time><i></i><span>7 دقايق</span><i></i><span>Power BI</span></div>
+          <h3><a href="power-bi-in-30-days.html">إزاي تتعلم Power BI من الصفر في 30 يوم</a></h3>
+          <p>خطة 4 أسابيع، كل أسبوع له مخرج واضح، وفي الآخر Dashboard كامل جاهز للعرض.</p>
+          <a class="more" href="power-bi-in-30-days.html">اقرأ المقال</a>
+        </article>
+
+        <article class="card post-card" data-reveal data-reveal-delay="200">
+          <div class="post-card__meta"><time datetime="2026-11-27">27 نوفمبر 2026</time><i></i><span>6 دقايق</span><i></i><span>DAX</span></div>
+          <h3><a href="power-query-vs-dax.html">الفرق بين Power Query و DAX (بمثال واحد)</a></h3>
+          <p>واحد بينضّف البيانات قبل ما تدخل، والتاني بيحسب بعد ما تدخل. لو خلطت بينهم هتتعب في الاتنين.</p>
+          <a class="more" href="power-query-vs-dax.html">اقرأ المقال</a>
+        </article>
+      </div>
+
+      <div class="contact" style="margin-top:44px;grid-template-columns:1fr" data-reveal>
+        <div>
+          <p class="kicker">الكورس</p>
+          <h2 style="margin-bottom:8px">عايز تتعلم ده كله بالترتيب؟</h2>
+          <p class="lead" style="margin-bottom:16px">الكورس بياخدك من الأساسيات لحد المشروع الكامل، بملفات تمرين لكل جزء.</p>
+          <a class="btn" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">اعرف تفاصيل الكورس</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>أحمد سمير<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+      </div>
+      <nav class="foot-links" aria-label="روابط الفوتر">
+        <a href="../">الرئيسية</a>
+        <a href="../#courses">كورساتي</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+        <a href="https://www.youtube.com/@ahmedsamir00003" target="_blank" rel="noopener">يوتيوب</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>© <span data-year>2026</span> أحمد سمير. كل الحقوق محفوظة.</span>
+      <span>الموقع سريع وبيشتغل من غير نت بعد أول زيارة.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

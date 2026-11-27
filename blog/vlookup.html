@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح VLOOKUP خطوة بخطوة + الأخطاء الشائعة | أحمد سمير</title>
+<meta name="description" content="شرح دالة VLOOKUP: الصيغة والمعاملات الأربعة، مثال عملي خطوة بخطوة، أسباب #N/A، وامتى تستخدم XLOOKUP أو INDEX وMATCH بدالها.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/blog/vlookup.html">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/vlookup.html">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/vlookup.html">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/vlookup.html">
+<meta name="theme-color" content="#3B5364">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="أحمد سمير">
+<meta property="og:title" content="شرح VLOOKUP خطوة بخطوة + الأخطاء الشائعة">
+<meta property="og:description" content="الصيغة والمعاملات، مثال عملي، أسباب #N/A، والبديل الأحدث XLOOKUP.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/blog/vlookup.html">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"شرح VLOOKUP: خطوة بخطوة + الأخطاء اللي بتقابلك",
+  "description":"شرح دالة VLOOKUP: الصيغة والمعاملات، مثال عملي، أسباب #N/A، وامتى تستخدم XLOOKUP.",
+  "inLanguage":"ar",
+  "datePublished":"2026-11-27",
+  "dateModified":"2026-11-27",
+  "author":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "publisher":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://ahmedsamir2010.github.io/blog/vlookup.html"},
+  "image":"https://ahmedsamir2010.github.io/assets/img/og.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الرئيسية",
+   "item": "https://ahmedsamir2010.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "المدونة",
+   "item": "https://ahmedsamir2010.github.io/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "شرح VLOOKUP: خطوة بخطوة + الأخطاء اللي بتقابلك",
+   "item": "https://ahmedsamir2010.github.io/blog/vlookup.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../" aria-label="أحمد سمير">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>أحمد سمير<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="../#courses">كورساتي</a>
+      <a href="../#quiz">اختبر معلوماتك</a>
+      <a class="is-active" href="./">المدونة</a>
+      <a href="../tools.html">أدواتي</a>
+      <a href="../#contact">تواصل</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../en/blog/vlookup.html" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">احجز مكانك</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../en/blog/vlookup.html" hreflang="en" lang="en">English</a>
+        <a href="../#courses">كورساتي</a>
+        <a href="../">الرئيسية</a>
+        <a href="./">كل المقالات</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap" style="max-width:760px">
+      <p class="crumbs"><a href="../">الرئيسية</a> / <a href="./">المدونة</a> / VLOOKUP</p>
+      <h1>شرح VLOOKUP: خطوة بخطوة + الأخطاء اللي بتقابلك</h1>
+      <div class="article__meta">
+        <span>أحمد سمير</span><i></i>
+        <time datetime="2026-11-27">27 نوفمبر 2026</time><i></i>
+        <span>قراءة 8 دقايق</span><i></i>
+        <span>Excel</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <article class="article">
+
+        <p>لو بتشتغل على إكسيل، أكيد قابلت VLOOKUP. هي أشهر دالة بحث، ومع إنها بسيطة، أغلب الناس بتستخدمها صح في أول مرة وتغلط بعدها لما الجداول تكبر.</p>
+        <p>المقال ده بيشرحها من الصفر: بتعمل إيه، كل معامل فيها معناه إيه، مثال عملي، أشهر الأخطاء اللي بتطلعلك، وفي الآخر امتى تسيبها وتستخدم XLOOKUP.</p>
+
+        <h2>VLOOKUP بيعمل إيه بالظبط؟</h2>
+        <p>تخيل جدول فيه أرقام موظفين في العمود الأول، وأسماءهم في العمود التاني، ومرتباتهم في العمود الرابع. لو عندك رقم موظف وعايز تعرف مرتبه، VLOOKUP بتدور على الرقم في <strong>أول عمود</strong> من الجدول، ولما تلاقيه بتاخد القيمة اللي في نفس الصف من العمود اللي انت حددته.</p>
+        <p>ثلاث حاجات مهمة تفتكرها:</p>
+        <ul>
+          <li>البحث دايمًا في <strong>أول عمود</strong> من الجدول اللي بتختاره.</li>
+          <li>بترجع <strong>قيمة واحدة</strong> بس (أول تطابق بتلاقيه).</li>
+          <li>مش بتشوف شمال، بترجع قيم من أعمدة على اليمين بس.</li>
+        </ul>
+
+        <h2>الصيغة ومعناها</h2>
+        <pre><code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code></pre>
+        <table>
+          <thead><tr><th>المعامل</th><th>معناه</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td>lookup_value</td><td>القيمة اللي بتدور عليها</td><td>A2 (رقم الموظف)</td></tr>
+            <tr><td>table_array</td><td>الجدول اللي هتبحث فيه</td><td>Employees!$A$2:$D$500</td></tr>
+            <tr><td>col_index_num</td><td>رقم العمود اللي فيه النتيجة، محسوب من أول عمود في الجدول</td><td>4</td></tr>
+            <tr><td>range_lookup</td><td>FALSE لمطابقة تامة، TRUE لتقريبي</td><td>FALSE</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">لو إكسيل عندك بيستخدم الفاصلة المنقوطة (;) بدل الفاصلة (,) - حسب إعدادات الجهاز - اكتب نفس الصيغة بنفس الطريقة.</p>
+
+        <h2>مثال عملي</h2>
+        <p>عندك شيت اسمه Employees فيه: رقم الموظف في العمود A، الاسم في B، القسم في C، المرتب في D. في شيت تاني عندك قائمة أرقام، وعايز تجيب المرتب.</p>
+        <pre><code>=VLOOKUP(A2, Employees!$A$2:$D$500, 4, FALSE)</code></pre>
+        <p>اقرأها كده: دور على قيمة A2 في أول عمود من النطاق <code>A2:D500</code>، ولما تلاقيها هات القيمة من العمود الرابع، ومتجبش حاجة غير لو التطابق تام.</p>
+        <p>ليه علامة <code>$</code>؟ عشان لما تسحب الصيغة لتحت، النطاق يفضل ثابت وميتحركش. من غيرها هتلاقي النتيجة بتتغير وانت بتسحب، وده أشهر سبب لنتايج غلط.</p>
+
+        <h2>FALSE ولا TRUE؟</h2>
+        <p>في 99% من الحالات هتكتب <code>FALSE</code> (أو <code>0</code>). معناها: هات القيمة اللي بتساوي البحث بالظبط، ولو مش موجودة رجّع خطأ.</p>
+        <p><code>TRUE</code> معناها مطابقة تقريبية، وبتستخدم في حالة واحدة: شرائح متدرجة، زي درجات التقدير أو شرائح الضرائب أو الخصم حسب عدد القطع. وشرطها إن الجدول يكون مرتب تصاعديًا، وإلا النتيجة تبقى عشوائية. لو نسيت المعامل خالص، إكسيل بيعتبره TRUE - وده سبب صامت لنتايج غلط من غير أي رسالة.</p>
+
+        <h2>أشهر 5 أخطاء وسبب كل واحد</h2>
+        <h3>1. #N/A رغم إن القيمة موجودة</h3>
+        <p>أشهر أربع أسباب:</p>
+        <ul>
+          <li><strong>مسافات مخفية</strong> في الخلية. جرّب <code>=TRIM(A2)</code> وشوف الفرق.</li>
+          <li><strong>رقم مخزن كنص</strong>: الرقم 1005 في جدول، والنص "1005" في التاني. اتأكد إن نوع البيانات واحد، أو استخدم <code>=VALUE(A2)</code>.</li>
+          <li><strong>عمود البحث مش أول عمود</strong> في النطاق اللي اخترته.</li>
+          <li>القيمة فعلًا مش موجودة - وده طبيعي، بتتعامل معاه بـ <code>IFERROR</code>.</li>
+        </ul>
+        <pre><code>=IFERROR(VLOOKUP(A2, Employees!$A$2:$D$500, 4, FALSE), "مش موجود")</code></pre>
+
+        <h3>2. #REF!</h3>
+        <p>رقم العمود أكبر من عدد أعمدة النطاق. لو النطاق <code>A:D</code> فيه 4 أعمدة، وكتبت 5، هتطلعلك الرسالة دي.</p>
+
+        <h3>3. نتيجة غلط من غير أي خطأ</h3>
+        <p>غالبًا <code>range_lookup</code> متساب TRUE، أو الجدول مش مرتب. اتأكد إنه FALSE.</p>
+
+        <h3>4. الصيغة بتغلط لما تسحبها</h3>
+        <p>النطاق مش متثبت بـ <code>$</code>، فبيتحرك مع كل صف.</p>
+
+        <h3>5. بطء شديد في الملف</h3>
+        <p>آلاف الصفوف كلها VLOOKUP على نطاق كامل (<code>A:D</code>). الحل: نطاق محدد، أو جدول (Table)، أو الأفضل: تجيب البيانات مرة واحدة بـ Power Query بدل دالة في كل صف.</p>
+
+        <h2>امتى تسيب VLOOKUP وتستخدم XLOOKUP؟</h2>
+        <p>XLOOKUP متاحة في Microsoft 365 و Excel 2021 وما بعدهم. لو متاحة عندك، هي الأفضل في معظم الحالات:</p>
+        <pre><code>=XLOOKUP(A2, Employees!$A$2:$A$500, Employees!$D$2:$D$500, "مش موجود")</code></pre>
+        <p>الفرق في أربع نقط:</p>
+        <ul>
+          <li>بتدور في أي اتجاه، يمين أو شمال، لأنك بتحدد عمود البحث وعمود النتيجة كل واحد لوحده.</li>
+          <li>مفيش <code>col_index</code>، فمفيش #REF! لما تضيف عمود في النص.</li>
+          <li>المطابقة التامة هي الافتراضي، فمش هتغلط بالـ TRUE بالغلط.</li>
+          <li>بتقبل قيمة بديلة لو مش لاقي، بدل <code>IFERROR</code>.</li>
+        </ul>
+
+        <h2>ولو إكسيل قديم؟ INDEX مع MATCH</h2>
+        <pre><code>=INDEX(Employees!$D$2:$D$500, MATCH(A2, Employees!$A$2:$A$500, 0))</code></pre>
+        <p>شكلها أصعب، لكنها بتشتغل على أي نسخة، وبتقدر تجيب عمود على شمال عمود البحث، ومش بتتأثر بإضافة أعمدة في النص.</p>
+
+        <h2>الخلاصة</h2>
+        <ul>
+          <li>VLOOKUP بتدور في أول عمود وبترجع من عمود على اليمين - مفيش شمال.</li>
+          <li>اكتب <code>FALSE</code> دايمًا إلا لو بتشتغل بشرائح متدرجة.</li>
+          <li>ثبّت النطاق بـ <code>$</code>، وغلّفه بـ <code>IFERROR</code>.</li>
+          <li>لو عندك XLOOKUP، استخدمها. ولو البيانات بتتكرر كل شهر، الحل مش دالة: الحل Power Query.</li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>عايز تتعلم الدوال دي بالترتيب؟</h3>
+          <p>في الكورس بنمشي من أول دالة لحد بناء Dashboard كامل، على ملفات فيها مشاكل زي اللي في شغلك.</p>
+          <a class="btn btn--sky" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">اعرف تفاصيل الكورس</a>
+        </div>
+
+        <div class="read-next">
+          <strong>اقرأ كمان</strong>
+          <a href="power-query-vs-dax.html">الفرق بين Power Query و DAX (بمثال واحد)</a>
+          <a href="power-bi-in-30-days.html">إزاي تتعلم Power BI من الصفر في 30 يوم</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>أحمد سمير<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+      </div>
+      <nav class="foot-links" aria-label="روابط الفوتر">
+        <a href="../">الرئيسية</a>
+        <a href="./">المدونة</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+        <a href="https://www.youtube.com/@ahmedsamir00003" target="_blank" rel="noopener">يوتيوب</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>© <span data-year>2026</span> أحمد سمير. كل الحقوق محفوظة.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

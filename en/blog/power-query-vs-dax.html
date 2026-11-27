@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Query vs DAX: the difference in one example | Ahmed Samir</title>
+<meta name="description" content="What is the difference between Power Query and DAX? A short comparison, two examples, and a decision rule for putting each job in the right place.">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/power-query-vs-dax.html">
+<meta name="theme-color" content="#3B5364">
+<meta name="author" content="Ahmed Samir">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:site_name" content="Ahmed Samir">
+<meta property="og:title" content="Power Query vs DAX: the difference in one example | Ahmed Samir">
+<meta property="og:description" content="What is the difference between Power Query and DAX? A short comparison, two examples, and a decision rule for putting each job in the right place.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power Query vs DAX: the difference in one example | Ahmed Samir">
+<meta name="twitter:description" content="What is the difference between Power Query and DAX? A short comparison, two examples, and a decision rule for putting each job in the right place.">
+<meta name="twitter:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"Power Query vs DAX: the difference in one example",
+  "description":"A short comparison, two examples, and a decision rule for putting each job in the right place.",
+  "inLanguage":"en",
+  "datePublished":"2026-11-27",
+  "dateModified":"2026-11-27",
+  "author":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "publisher":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html"},
+  "image":"https://ahmedsamir2010.github.io/assets/img/og-en.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://ahmedsamir2010.github.io/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://ahmedsamir2010.github.io/en/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Power Query vs DAX: the difference in one example",
+   "item": "https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+<div class="offline-badge">You're offline - saved pages still work</div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../../en/" aria-label="Ahmed Samir - home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>Ahmed Samir<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../en/#courses">Courses</a>
+      <a href="../../en/#quiz">Quiz</a>
+      <a href="../../en/blog/" class="is-active">Blog</a>
+      <a href="../../en/tools.html">Tools</a>
+      <a href="../../en/#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../../" hreflang="ar" lang="ar" title="النسخة العربية">عربي</a>
+      <button class="btn btn--ghost btn--sm install-btn" type="button">Install app</button>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Book a spot</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/#quiz">Quiz</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../en/tools.html">Tools</a>
+        <a href="../../en/#contact">Contact</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap" style="max-width:760px">
+      <p class="crumbs"><a href="../">Home</a> / <a href="./">Blog</a> / DAX</p>
+      <h1>Power Query vs DAX: the difference in one example</h1>
+      <div class="article__meta">
+        <span>Ahmed Samir</span><i></i>
+        <time datetime="2026-11-27">27 Nov 2026</time><i></i>
+        <span>6 min read</span><i></i>
+        <span>DAX</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <article class="article">
+
+        <p>The question I hear most: do I do this in Power Query or in DAX? Mixing the two up is why so many files get slow and hard to maintain.</p>
+        <p>The rule in one line: <strong>Power Query works before the data loads; DAX works after it has loaded.</strong></p>
+
+        <h2>The difference in a table</h2>
+        <table>
+          <thead><tr><th></th><th>Power Query</th><th>DAX</th></tr></thead>
+          <tbody>
+            <tr><td>Where</td><td>Before loading, at column and row level</td><td>After loading, at model level</td></tr>
+            <tr><td>How</td><td>Recorded steps (M) applied in order</td><td>Formulas evaluated at query time</td></tr>
+            <tr><td>When it runs</td><td>On Refresh</td><td>When the page opens and when a filter changes</td></tr>
+            <tr><td>File size</td><td>Yes: fewer columns and rows means a smaller file</td><td>Measures no, calculated columns yes</td></tr>
+            <tr><td>Typical use</td><td>Clean, merge, reshape, standardise</td><td>Totals, ratios, ranking, comparisons over time</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Example 1: twelve monthly files, one table</h2>
+        <p>You have twelve files, each with the months as columns. To analyse them, those months need to be rows.</p>
+        <p>That is Power Query work: import from folder, unpivot the month columns, set the date type, drop the extra columns. Next month you drop a new file in the folder and press Refresh.</p>
+        <p>Doing it in DAX means a long formula that you edit every month, and a heavier file.</p>
+
+        <h2>Example 2: growth against the previous month</h2>
+        <pre><code>Sales Growth % =
+DIVIDE(
+    [Total Sales] - CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH)),
+    CALCULATE([Total Sales], DATEADD('Date'[Date], -1, MONTH))
+)</code></pre>
+        <p>Why DAX here? Because the number has to change with the filter: if the user picks a region or a product, the growth must respect it. Power Query has no idea about filters; it prepares fixed data before the page opens.</p>
+
+        <h2>The decision rule</h2>
+        <ul>
+          <li>Work on <strong>rows and columns</strong> (cleaning, merging, reshaping, standardising) goes to <strong>Power Query</strong>.</li>
+          <li>Work on <strong>aggregation and calculation</strong> (totals, ratios, ranking, period comparisons) goes to <strong>DAX</strong>.</li>
+          <li>If the value is <strong>fixed per row</strong> and ignores filters, it is a Power Query column.</li>
+          <li>If the value <strong>changes with the filter</strong>, it is a DAX measure.</li>
+        </ul>
+
+        <h2>Common mistakes</h2>
+        <ul>
+          <li><strong>Cleaning in DAX:</strong> a calculated column doing TRIM and type conversion, and the file grows. That belongs in Power Query.</li>
+          <li><strong>Trying to build a measure in Power Query:</strong> not possible, because it has no concept of a filter.</li>
+          <li><strong>Thousands of calculated columns:</strong> each one is stored in the file. Most should be measures.</li>
+          <li><strong>Cleaning by hand every month:</strong> if you repeat the same steps, they should be a query.</li>
+        </ul>
+
+        <h2>Summary</h2>
+        <p>Power Query prepares the ground; DAX builds on it. If you keep fixing the same problem every month, the answer is Power Query. If the number refuses to move with the filter, the answer is DAX.</p>
+
+        <div class="cta-box">
+          <h3>Want both, in the right order?</h3>
+          <p>The course covers Power Query, the model and DAX, then puts them together in one dashboard project.</p>
+          <a class="btn btn--sky" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Course details</a>
+        </div>
+
+        <div class="read-next">
+          <strong>Read next</strong>
+          <a href="power-bi-in-30-days.html">How to learn Power BI from scratch in 30 days</a>
+          <a href="vlookup.html">VLOOKUP explained: step by step</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../../en/" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>Ahmed Samir<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+        <p style="margin-top:14px;max-width:44ch;font-size:.9rem">Excel and Power BI trainer, data analyst. 7+ years with real business data.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../en/">Home</a>
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>&copy; <span data-year>2026</span> Ahmed Samir. All rights reserved.</span>
+      <span>Fast, and it works offline after the first visit.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

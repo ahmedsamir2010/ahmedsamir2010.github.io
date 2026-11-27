@@ -1,0 +1,19 @@
+موقع أحمد سمير — خطوات النشر (5 دقايق)
+
+1) فك ضغط الملف. هتلاقي فولدر اسمه ahmed-site.
+2) ادخل github.com واعمل حساب (لو مفيش)، وبعدين New repository.
+   الاسم: ahmedsamir2010.github.io   ونوعه Public.
+3) جوّه الريبو: اضغط "uploading an existing file"
+   واسحب كل الملفات اللي جوّه فولدر ahmed-site (مش الفولدر نفسه).
+   اضغط Commit changes.
+4) Settings → Pages → Branch: main → / (root) → Save.
+5) استنى دقيقة، وافتح: https://ahmedsamir2010.github.io
+
+بديل أسرع: افتح app.netlify.com/drop واسحب الفولدر كله، وهيديك لينك على طول.
+
+بعد النشر:
+- ابعتلنا لينك كورس Udemy عشان نبدل الأزرار.
+- سجّل الموقع في Google Search Console وارفع sitemap.xml.
+- لو لينك موقعك مختلف عن ahmedsamir2010.github.io، قولّنا نغيّره في الملفات.
+
+التفاصيل الكاملة في ملف README.md

@@ -1,0 +1,24 @@
+{
+  "name": "أحمد سمير — Ahmed Samir | Excel & Power BI",
+  "short_name": "Ahmed Samir",
+  "description": "Excel و Power BI بشكل عملي — Practical Excel and Power BI training, dashboards and data analysis.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?utm_source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F1",
+  "theme_color": "#3B5364",
+  "categories": ["education", "productivity", "business"],
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "المنهج / Curriculum", "url": "./#course" },
+    { "name": "المدونة / Blog", "url": "./blog/" },
+    { "name": "اختبر معلوماتك / Quiz", "url": "./#quiz" }
+  ]
+}

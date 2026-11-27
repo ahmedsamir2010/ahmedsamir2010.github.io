@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to learn Power BI from scratch in 30 days | Ahmed Samir</title>
+<meta name="description" content="A four-week plan to learn Power BI from zero: the interface, Power Query, the data model, DAX, and a complete dashboard project.">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html">
+<meta name="theme-color" content="#3B5364">
+<meta name="author" content="Ahmed Samir">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:site_name" content="Ahmed Samir">
+<meta property="og:title" content="How to learn Power BI from scratch in 30 days | Ahmed Samir">
+<meta property="og:description" content="A four-week plan to learn Power BI from zero: the interface, Power Query, the data model, DAX, and a complete dashboard project.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to learn Power BI from scratch in 30 days | Ahmed Samir">
+<meta name="twitter:description" content="A four-week plan to learn Power BI from zero: the interface, Power Query, the data model, DAX, and a complete dashboard project.">
+<meta name="twitter:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"How to learn Power BI from scratch in 30 days",
+  "description":"A four-week plan to learn Power BI from zero, ending with a complete dashboard project.",
+  "inLanguage":"en",
+  "datePublished":"2026-11-27",
+  "dateModified":"2026-11-27",
+  "author":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "publisher":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html"},
+  "image":"https://ahmedsamir2010.github.io/assets/img/og-en.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://ahmedsamir2010.github.io/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://ahmedsamir2010.github.io/en/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How to learn Power BI from scratch in 30 days",
+   "item": "https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+<div class="offline-badge">You're offline - saved pages still work</div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../../en/" aria-label="Ahmed Samir - home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>Ahmed Samir<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../en/#courses">Courses</a>
+      <a href="../../en/#quiz">Quiz</a>
+      <a href="../../en/blog/" class="is-active">Blog</a>
+      <a href="../../en/tools.html">Tools</a>
+      <a href="../../en/#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../../" hreflang="ar" lang="ar" title="النسخة العربية">عربي</a>
+      <button class="btn btn--ghost btn--sm install-btn" type="button">Install app</button>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Book a spot</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/#quiz">Quiz</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../en/tools.html">Tools</a>
+        <a href="../../en/#contact">Contact</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap" style="max-width:760px">
+      <p class="crumbs"><a href="../">Home</a> / <a href="./">Blog</a> / Power BI</p>
+      <h1>How to learn Power BI from scratch in 30 days</h1>
+      <div class="article__meta">
+        <span>Ahmed Samir</span><i></i>
+        <time datetime="2026-11-27">27 Nov 2026</time><i></i>
+        <span>7 min read</span><i></i>
+        <span>Power BI</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <article class="article">
+
+        <p>What stops most people in Power BI is not difficulty. It is opening the app and starting to draw charts before understanding the data underneath. This plan splits a month into four weeks, and every week has one visible output.</p>
+
+        <h2>Before you start: three things</h2>
+        <ul>
+          <li><strong>Power BI Desktop is free</strong>, but it is a Windows app. On a Mac you need Windows (another machine or a virtual machine), or you work in the Power BI Service in the browser.</li>
+          <li><strong>An hour to ninety minutes a day.</strong> Less than that and a month turns into three.</li>
+          <li><strong>One dataset</strong> you commit to for the whole month: sales, expenses, or inventory. Do not switch files every week; progress shows when you go deep into the same data.</li>
+        </ul>
+
+        <h2>Week 1: understand the tool, ship one page</h2>
+        <p>The goal is not mastery. The goal is a page with your own data on it.</p>
+        <ul>
+          <li>Install it and walk through the three views: Report, Data and Model.</li>
+          <li>Import one Excel file (Get Data, then Excel).</li>
+          <li>Build your first three visuals: a card for the big number, a bar chart for comparison, a line chart for change over time.</li>
+          <li>One slicer that filters the whole page.</li>
+        </ul>
+        <p><strong>Output:</strong> one page with three visuals that react to a slicer.</p>
+
+        <h2>Week 2: Power Query (the most valuable week)</h2>
+        <p>This is the week that separates someone who rebuilds a report by hand every month from someone who presses Refresh.</p>
+        <ul>
+          <li>Import a whole folder at once (twelve monthly files, for example).</li>
+          <li>Clean: remove empty rows, set column types, remove duplicates.</li>
+          <li>Unpivot: turn month columns into rows. This is what makes the data analysable at all.</li>
+          <li>Merge instead of VLOOKUP, and Append to stack tables.</li>
+        </ul>
+        <p><strong>Output:</strong> a messy raw file goes in, a clean table comes out, and each new month is one click.</p>
+
+        <h2>Week 3: the model and DAX</h2>
+        <p>This is where most people stall, and the reason is that they start DAX before the model. The right order:</p>
+        <ul>
+          <li>Relationships between tables, and a simple star schema: one fact table in the middle, dimensions around it.</li>
+          <li>A separate date table, connected to the fact table.</li>
+          <li>Your first measures: <code>SUM</code>, <code>DIVIDE</code>, <code>CALCULATE</code>.</li>
+          <li>One comparison: the same period last year.</li>
+        </ul>
+        <p><strong>Output:</strong> five correct measures, each one reacting to filters.</p>
+
+        <h2>Week 4: layout and the project</h2>
+        <ul>
+          <li>Page layout: a title, big numbers on top, detail underneath.</li>
+          <li>A limited palette: one main colour, one alert colour, everything else grey.</li>
+          <li>At least one drill-through or tooltip.</li>
+          <li>The project: raw file to finished page. If you can, publish it and share the link.</li>
+        </ul>
+
+        <h2>The plan in one table</h2>
+        <table>
+          <thead><tr><th>Week</th><th>Focus</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Interface, import, first visuals</td><td>A page with three visuals</td></tr>
+            <tr><td>2</td><td>Power Query and cleaning</td><td>A clean table that refreshes in one click</td></tr>
+            <tr><td>3</td><td>Model and DAX</td><td>Five correct measures</td></tr>
+            <tr><td>4</td><td>Design and the project</td><td>A complete dashboard ready to present</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Four mistakes that eat the month</h2>
+        <ul>
+          <li><strong>Starting with DAX.</strong> Without a correct model, the measures return wrong numbers and you will not know why.</li>
+          <li><strong>Loading everything into one table.</strong> A single wide table slows the file and makes every analysis harder.</li>
+          <li><strong>Too many calculated columns.</strong> Most belong in Power Query; the rest should be measures.</li>
+          <li><strong>Designing before deciding the question.</strong> A beautiful page that answers nothing is decoration.</li>
+        </ul>
+
+        <h2>How you know you are past the beginner stage</h2>
+        <p>If you can build a page that answers one specific question, filters with two slicers, and updates with one Refresh without touching the data by hand, you have genuinely moved on.</p>
+
+        <div class="cta-box">
+          <h3>Want to follow this plan with someone walking you through it?</h3>
+          <p>The course follows the same order, with practice files and a full project at the end.</p>
+          <a class="btn btn--sky" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Course details</a>
+        </div>
+
+        <div class="read-next">
+          <strong>Read next</strong>
+          <a href="vlookup.html">VLOOKUP explained: step by step</a>
+          <a href="power-query-vs-dax.html">Power Query vs DAX: the difference in one example</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../../en/" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>Ahmed Samir<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+        <p style="margin-top:14px;max-width:44ch;font-size:.9rem">Excel and Power BI trainer, data analyst. 7+ years with real business data.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../en/">Home</a>
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>&copy; <span data-year>2026</span> Ahmed Samir. All rights reserved.</span>
+      <span>Fast, and it works offline after the first visit.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

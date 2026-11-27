@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLOOKUP explained step by step + common errors | Ahmed Samir</title>
+<meta name="description" content="VLOOKUP in plain English: the four arguments, a worked example, why you get #N/A, and when to use XLOOKUP or INDEX and MATCH instead.">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/en/blog/vlookup.html">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/vlookup.html">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/vlookup.html">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/vlookup.html">
+<meta name="theme-color" content="#3B5364">
+<meta name="author" content="Ahmed Samir">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:site_name" content="Ahmed Samir">
+<meta property="og:title" content="VLOOKUP explained step by step + common errors | Ahmed Samir">
+<meta property="og:description" content="VLOOKUP in plain English: the four arguments, a worked example, why you get #N/A, and when to use XLOOKUP or INDEX and MATCH instead.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/en/blog/vlookup.html">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VLOOKUP explained step by step + common errors | Ahmed Samir">
+<meta name="twitter:description" content="VLOOKUP in plain English: the four arguments, a worked example, why you get #N/A, and when to use XLOOKUP or INDEX and MATCH instead.">
+<meta name="twitter:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"VLOOKUP explained: step by step, and the errors you will hit",
+  "description":"VLOOKUP in plain English: the four arguments, a worked example, why you get #N/A, and when to use XLOOKUP instead.",
+  "inLanguage":"en",
+  "datePublished":"2026-11-27",
+  "dateModified":"2026-11-27",
+  "author":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "publisher":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://ahmedsamir2010.github.io/en/blog/vlookup.html"},
+  "image":"https://ahmedsamir2010.github.io/assets/img/og-en.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://ahmedsamir2010.github.io/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://ahmedsamir2010.github.io/en/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "VLOOKUP explained: step by step, and the errors you will hit",
+   "item": "https://ahmedsamir2010.github.io/en/blog/vlookup.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+<div class="offline-badge">You're offline - saved pages still work</div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../../en/" aria-label="Ahmed Samir - home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>Ahmed Samir<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../en/#courses">Courses</a>
+      <a href="../../en/#quiz">Quiz</a>
+      <a href="../../en/blog/" class="is-active">Blog</a>
+      <a href="../../en/tools.html">Tools</a>
+      <a href="../../en/#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../../" hreflang="ar" lang="ar" title="النسخة العربية">عربي</a>
+      <button class="btn btn--ghost btn--sm install-btn" type="button">Install app</button>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Book a spot</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/#quiz">Quiz</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../en/tools.html">Tools</a>
+        <a href="../../en/#contact">Contact</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap" style="max-width:760px">
+      <p class="crumbs"><a href="../">Home</a> / <a href="./">Blog</a> / VLOOKUP</p>
+      <h1>VLOOKUP explained: step by step, and the errors you will hit</h1>
+      <div class="article__meta">
+        <span>Ahmed Samir</span><i></i>
+        <time datetime="2026-11-27">27 Nov 2026</time><i></i>
+        <span>8 min read</span><i></i>
+        <span>Excel</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <article class="article">
+
+        <p>If you work in Excel, you have met VLOOKUP. It is the most famous lookup function, and the strange part is that most people get it right the first time and then get it wrong once their tables grow.</p>
+        <p>This article covers it from the beginning: what it does, what each argument means, a worked example, the errors you will actually see, and when to drop it for XLOOKUP.</p>
+
+        <h2>What VLOOKUP actually does</h2>
+        <p>Picture a table with employee IDs in the first column, names in the second, and salaries in the fourth. You have an ID and you want the salary. VLOOKUP looks for that ID in the <strong>first column</strong> of the table, and when it finds it, returns the value from the same row in the column you named.</p>
+        <p>Three things to keep in mind:</p>
+        <ul>
+          <li>The search always happens in the <strong>first column</strong> of the range you pick.</li>
+          <li>It returns <strong>one value</strong>: the first match it finds.</li>
+          <li>It never looks left. It only returns columns to the right of the lookup column.</li>
+        </ul>
+
+        <h2>The syntax</h2>
+        <pre><code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code></pre>
+        <table>
+          <thead><tr><th>Argument</th><th>What it means</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>lookup_value</td><td>The value you are searching for</td><td>A2 (the employee ID)</td></tr>
+            <tr><td>table_array</td><td>The table to search in</td><td>Employees!$A$2:$D$500</td></tr>
+            <tr><td>col_index_num</td><td>Which column holds the answer, counted from the first column of the range</td><td>4</td></tr>
+            <tr><td>range_lookup</td><td>FALSE for an exact match, TRUE for an approximate one</td><td>FALSE</td></tr>
+          </tbody>
+        </table>
+        <p class="muted">If your copy of Excel uses semicolons instead of commas (it depends on your regional settings), write the same formula with semicolons.</p>
+
+        <h2>A worked example</h2>
+        <p>You have a sheet called Employees: ID in column A, name in B, department in C, salary in D. On another sheet you have a list of IDs and you want the salaries.</p>
+        <pre><code>=VLOOKUP(A2, Employees!$A$2:$D$500, 4, FALSE)</code></pre>
+        <p>Read it as: look for A2 in the first column of <code>A2:D500</code>, and when you find it, take the value from the fourth column, but only if the match is exact.</p>
+        <p>Why the dollar signs? So the range stays put when you drag the formula down. Without them the range slides with every row, which is the most common cause of quietly wrong results.</p>
+
+        <h2>FALSE or TRUE?</h2>
+        <p>In 99% of cases you want <code>FALSE</code> (or <code>0</code>): give me the value that matches exactly, and an error if there is none.</p>
+        <p><code>TRUE</code> means approximate match, and it has exactly one honest use: tiered bands, like grade bands, tax brackets, or a discount that depends on quantity. It also requires the first column to be sorted ascending, or the result is meaningless. If you leave the argument out entirely, Excel assumes TRUE, which is a silent source of wrong numbers with no error message.</p>
+
+        <h2>The five errors you will hit</h2>
+        <h3>1. #N/A even though the value is there</h3>
+        <ul>
+          <li><strong>Hidden spaces.</strong> Try <code>=TRIM(A2)</code> and see if the result changes.</li>
+          <li><strong>A number stored as text.</strong> 1005 in one table, "1005" in the other. Check the data type, or use <code>=VALUE(A2)</code>.</li>
+          <li><strong>The lookup column is not the first column</strong> of the range you selected.</li>
+          <li>The value genuinely is not there, which is normal. Handle it with <code>IFERROR</code>.</li>
+        </ul>
+        <pre><code>=IFERROR(VLOOKUP(A2, Employees!$A$2:$D$500, 4, FALSE), "not found")</code></pre>
+
+        <h3>2. #REF!</h3>
+        <p>Your column index is bigger than the number of columns in the range. If the range is <code>A:D</code> and you ask for 5, that is the error.</p>
+
+        <h3>3. A wrong answer with no error at all</h3>
+        <p>Usually <code>range_lookup</code> was left as TRUE, or the table is not sorted. Make it FALSE.</p>
+
+        <h3>4. The formula breaks when you copy it down</h3>
+        <p>The range is not locked with <code>$</code>, so it moves with every row.</p>
+
+        <h3>5. The file crawls</h3>
+        <p>Thousands of rows each running VLOOKUP against a whole-column range. Fix the range, use a Table, or better: pull the data once with Power Query instead of running a function in every row.</p>
+
+        <h2>When to switch to XLOOKUP</h2>
+        <p>XLOOKUP exists in Microsoft 365 and Excel 2021 onward. If you have it, it is the better tool almost every time:</p>
+        <pre><code>=XLOOKUP(A2, Employees!$A$2:$A$500, Employees!$D$2:$D$500, "not found")</code></pre>
+        <ul>
+          <li>It searches in any direction, because the lookup column and the return column are separate arguments.</li>
+          <li>No <code>col_index</code>, so inserting a column never breaks it.</li>
+          <li>Exact match is the default, so you cannot get the TRUE trap by accident.</li>
+          <li>It takes a fallback value directly, instead of wrapping it in <code>IFERROR</code>.</li>
+        </ul>
+
+        <h2>On an older Excel? INDEX with MATCH</h2>
+        <pre><code>=INDEX(Employees!$D$2:$D$500, MATCH(A2, Employees!$A$2:$A$500, 0))</code></pre>
+        <p>It looks harder, but it works on every version, it can return a column to the left of the lookup column, and inserting columns does not break it.</p>
+
+        <h2>Summary</h2>
+        <ul>
+          <li>VLOOKUP searches the first column and returns from the right. It cannot look left.</li>
+          <li>Use <code>FALSE</code> unless you are working with bands.</li>
+          <li>Lock the range with <code>$</code> and wrap it in <code>IFERROR</code>.</li>
+          <li>If you have XLOOKUP, use it. And if the data repeats every month, the answer is not a function: it is Power Query.</li>
+        </ul>
+
+        <div class="cta-box">
+          <h3>Want to learn these in order?</h3>
+          <p>The course walks from the first function to a finished dashboard, on files with the same problems you meet at work.</p>
+          <a class="btn btn--sky" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Course details</a>
+        </div>
+
+        <div class="read-next">
+          <strong>Read next</strong>
+          <a href="power-query-vs-dax.html">Power Query vs DAX: the difference in one example</a>
+          <a href="power-bi-in-30-days.html">How to learn Power BI from scratch in 30 days</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../../en/" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>Ahmed Samir<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+        <p style="margin-top:14px;max-width:44ch;font-size:.9rem">Excel and Power BI trainer, data analyst. 7+ years with real business data.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../en/">Home</a>
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>&copy; <span data-year>2026</span> Ahmed Samir. All rights reserved.</span>
+      <span>Fast, and it works offline after the first visit.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>

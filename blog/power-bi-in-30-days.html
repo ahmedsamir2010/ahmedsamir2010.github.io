@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إزاي تتعلم Power BI من الصفر في 30 يوم | أحمد سمير</title>
+<meta name="description" content="خطة عملية 4 أسابيع لتعلم Power BI من الصفر: الواجهة، Power Query، الموديل، DAX، وأخيرًا مشروع Dashboard كامل.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html">
+<meta name="theme-color" content="#3B5364">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="أحمد سمير">
+<meta property="og:title" content="إزاي تتعلم Power BI من الصفر في 30 يوم">
+<meta property="og:description" content="خطة عملية 4 أسابيع لتعلم Power BI من الصفر: الواجهة، Power Query، الموديل، DAX، وأخيرًا مشروع Dashboard كامل.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/plex-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BlogPosting",
+  "headline":"إزاي تتعلم Power BI من الصفر في 30 يوم",
+  "description":"خطة عملية 4 أسابيع لتعلم Power BI من الصفر: الواجهة، Power Query، الموديل، DAX، وأخيرًا مشروع Dashboard كامل.",
+  "inLanguage":"ar",
+  "datePublished":"2026-11-27",
+  "dateModified":"2026-11-27",
+  "author":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "publisher":{"@type":"Person","name":"أحمد سمير","url":"https://ahmedsamir2010.github.io/"},
+  "mainEntityOfPage":{"@type":"WebPage","@id":"https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html"},
+  "image":"https://ahmedsamir2010.github.io/assets/img/og.png"
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "الرئيسية",
+   "item": "https://ahmedsamir2010.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "المدونة",
+   "item": "https://ahmedsamir2010.github.io/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "إزاي تتعلم Power BI من الصفر في 30 يوم",
+   "item": "https://ahmedsamir2010.github.io/blog/power-bi-in-30-days.html"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../" aria-label="أحمد سمير">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>أحمد سمير<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="../#courses">كورساتي</a>
+      <a href="../#quiz">اختبر معلوماتك</a>
+      <a class="is-active" href="./">المدونة</a>
+      <a href="../tools.html">أدواتي</a>
+      <a href="../#contact">تواصل</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../en/blog/power-bi-in-30-days.html" hreflang="en" lang="en" title="English version">EN</a>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">احجز مكانك</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="القائمة">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../en/blog/power-bi-in-30-days.html" hreflang="en" lang="en">English</a>
+        <a href="../#courses">كورساتي</a>
+        <a href="../">الرئيسية</a>
+        <a href="./">كل المقالات</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap" style="max-width:760px">
+      <p class="crumbs"><a href="../">الرئيسية</a> / <a href="./">المدونة</a> / Power BI</p>
+      <h1>إزاي تتعلم Power BI من الصفر في 30 يوم</h1>
+      <div class="article__meta">
+        <span>أحمد سمير</span><i></i>
+        <time datetime="2026-11-27">27 نوفمبر 2026</time><i></i>
+        <span>قراءة 7 دقايق</span><i></i>
+        <span>Power BI</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <article class="article">
+
+        <p>أكتر حاجة بتوقف الناس في Power BI إنهم بيفتحوا البرنامج ويبدأوا يعملوا رسومات قبل ما يفهموا البيانات نفسها. الخطة دي بتقسّم الشهر أربع أسابيع، وكل أسبوع له مخرج واحد واضح تقدر تشوفه بعينك.</p>
+
+        <h2>قبل ما تبدأ: 3 حاجات بس</h2>
+        <ul>
+          <li><strong>Power BI Desktop مجاني</strong>، لكنه نسخة ويندوز. لو على ماك، محتاج ويندوز (جهاز تاني أو جهاز افتراضي)، أو تشتغل على Power BI Service من المتصفح.</li>
+          <li><strong>ساعة لساعة ونص يوميًا</strong>. أقل من كده الشهر هيبقى 3 شهور.</li>
+          <li><strong>ملف بيانات واحد</strong> تلتزم بيه طول الشهر: مبيعات، مصاريف، أو مخزون. متغيّرش الملف كل أسبوع، لأن التقدم الحقيقي بيبان لما تشتغل على نفس البيانات بعمق.</li>
+        </ul>
+
+        <h2>الأسبوع الأول: تفهم البرنامج وتطلع أول صفحة</h2>
+        <p>الهدف هنا مش الإتقان، الهدف إنك تخرج بصفحة فيها بياناتك انت.</p>
+        <ul>
+          <li>تثبيت البرنامج وجولة في الأجزاء التلاتة: Report و Data و Model.</li>
+          <li>استيراد ملف إكسيل واحد (Get Data ← Excel).</li>
+          <li>أول تلات فيجوالز: كارت للرقم الكبير، بار تشارت للمقارنة، لاين تشارت للتغيير مع الوقت.</li>
+          <li>سلايسر واحد يفلتر الصفحة كلها.</li>
+        </ul>
+        <p><strong>المخرج:</strong> صفحة واحدة فيها 3 رسومات بتتحرك مع السلايسر.</p>
+
+        <h2>الأسبوع التاني: Power Query (أهم أسبوع)</h2>
+        <p>ده الأسبوع اللي بيفرق بين واحد بيعمل تقرير كل شهر بإيده، وواحد بيعمل زرار Refresh.</p>
+        <ul>
+          <li>استيراد من فولدر كامل مرة واحدة (12 ملف شهري مثلًا).</li>
+          <li>تنضيف: إزالة صفوف فاضية، تغيير أنواع الأعمدة، إزالة التكرار.</li>
+          <li>Unpivot: تحويل أعمدة الشهور لصفوف - ده اللي بيفتح باب التحليل كله.</li>
+          <li>Merge بدل VLOOKUP، وAppend لضم الجداول فوق بعض.</li>
+        </ul>
+        <p><strong>المخرج:</strong> ملف خام مبعتر يدخل، وجدول نضيف يخرج، وكل شهر بتضغط Refresh بس.</p>
+
+        <h2>الأسبوع التالت: الموديل وDAX</h2>
+        <p>هنا بيقع أغلب الناس، والسبب إنهم بيبدأوا DAX قبل الموديل. الترتيب الصح:</p>
+        <ul>
+          <li>علاقات بين الجداول، وفكرة Star Schema بشكل مبسط: جدول وقائع في النص، وجداوله أبعاد حواليه.</li>
+          <li>جدول تاريخ (Date Table) منفصل ومتصل بجدول الوقائع.</li>
+          <li>أول Measures: <code>SUM</code> و<code>DIVIDE</code> و<code>CALCULATE</code>.</li>
+          <li>مقارنة بسيطة: نفس الفترة السنة اللي فاتت.</li>
+        </ul>
+        <p><strong>المخرج:</strong> 5 Measures صح، كل واحدة بتتغير لما المستخدم يفلتر.</p>
+
+        <h2>الأسبوع الرابع: الشكل والمشروع</h2>
+        <ul>
+          <li>تخطيط الصفحة: عنوان، أرقام كبيرة فوق، تفاصيل تحت.</li>
+          <li>ألوان محدودة: لون أساسي، لون للتنبيه، والباقي رمادي.</li>
+          <li>Drill-through أو Tooltip واحد على الأقل.</li>
+          <li>المشروع: من الملف الخام للصفحة النهائية، ولو تقدر انشرها (Publish) وشاركها بلينك.</li>
+        </ul>
+
+        <h2>الخطة في جدول</h2>
+        <table>
+          <thead><tr><th>الأسبوع</th><th>التركيز</th><th>المخرج</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>الواجهة والاستيراد وأول فيجوالز</td><td>صفحة فيها 3 رسومات</td></tr>
+            <tr><td>2</td><td>Power Query والتنضيف</td><td>جدول نضيف بيتحدث بضغطة</td></tr>
+            <tr><td>3</td><td>الموديل وDAX</td><td>5 Measures صح</td></tr>
+            <tr><td>4</td><td>التصميم والمشروع</td><td>Dashboard كامل جاهز للعرض</td></tr>
+          </tbody>
+        </table>
+
+        <h2>أربع أخطاء بتضيع الشهر كله</h2>
+        <ul>
+          <li><strong>تبدأ DAX من اليوم الأول.</strong> من غير موديل صح، الـ Measures هتطلع أرقام غلط وانت مش فاهم ليه.</li>
+          <li><strong>تحمّل كل حاجة في جدول واحد.</strong> جدول واحد فيه كل الأعمدة بيبطّأ الملف وبيصعّب أي تحليل.</li>
+          <li><strong>Calculated Columns كتير.</strong> أغلبها مكانها Power Query، والباقي المفروض يكون Measures.</li>
+          <li><strong>تصمّم قبل ما تحدد السؤال.</strong> الصفحة الحلوة اللي مش بتجاوب على سؤال = ديكور.</li>
+        </ul>
+
+        <h2>إزاي تعرف إنك خلصت الأساسيات؟</h2>
+        <p>لو قدرت تعمل صفحة بتجاوب على سؤال واحد محدد، بتتفلتر بفلترين، وبتتحدث بضغطة Refresh من غير ما تلمس البيانات بإيدك - يبقى انت عدّيت مرحلة المبتدئ بجد.</p>
+
+        <div class="cta-box">
+          <h3>عايز تمشي الخطة دي بالترتيب؟</h3>
+          <p>الكورس بياخدك من أول خطوة لحد المشروع الكامل، بملفات تمرين وشرح خطوة بخطوة.</p>
+          <a class="btn btn--sky" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">اعرف تفاصيل الكورس</a>
+        </div>
+
+        <div class="read-next">
+          <strong>اقرأ كمان</strong>
+          <a href="vlookup.html">شرح VLOOKUP خطوة بخطوة</a>
+          <a href="power-query-vs-dax.html">الفرق بين Power Query و DAX</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>أحمد سمير<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+      </div>
+      <nav class="foot-links" aria-label="روابط الفوتر">
+        <a href="../">الرئيسية</a>
+        <a href="./">المدونة</a>
+        <a href="../tools.html">أدواتي</a>
+        <a href="../#contact">تواصل</a>
+        <a href="https://www.youtube.com/@ahmedsamir00003" target="_blank" rel="noopener">يوتيوب</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>© <span data-year>2026</span> أحمد سمير. كل الحقوق محفوظة.</span>
+    </div>
+  </div>
+</footer>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>

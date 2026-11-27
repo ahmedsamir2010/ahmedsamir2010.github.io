@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog | Ahmed Samir - Excel, Power BI and data analysis</title>
+<meta name="description" content="Articles on Excel, Power Query, DAX and Power BI: step-by-step explanations, worked examples and fixes for the problems you meet at work.">
+<link rel="canonical" href="https://ahmedsamir2010.github.io/en/blog/">
+<link rel="alternate" hreflang="ar" href="https://ahmedsamir2010.github.io/blog/">
+<link rel="alternate" hreflang="en" href="https://ahmedsamir2010.github.io/en/blog/">
+<link rel="alternate" hreflang="x-default" href="https://ahmedsamir2010.github.io/blog/">
+<meta name="theme-color" content="#3B5364">
+<meta name="author" content="Ahmed Samir">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_EG">
+<meta property="og:site_name" content="Ahmed Samir">
+<meta property="og:title" content="Blog | Ahmed Samir - Excel, Power BI and data analysis">
+<meta property="og:description" content="Articles on Excel, Power Query, DAX and Power BI: step-by-step explanations, worked examples and fixes for the problems you meet at work.">
+<meta property="og:url" content="https://ahmedsamir2010.github.io/en/blog/">
+<meta property="og:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog | Ahmed Samir - Excel, Power BI and data analysis">
+<meta name="twitter:description" content="Articles on Excel, Power Query, DAX and Power BI: step-by-step explanations, worked examples and fixes for the problems you meet at work.">
+<meta name="twitter:image" content="https://ahmedsamir2010.github.io/assets/img/og-en.png">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="preload" href="../../assets/fonts/alexandria-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/plex-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<script>document.documentElement.classList.remove('no-js');</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Blog",
+  "name":"Ahmed Samir - blog",
+  "inLanguage":"en",
+  "url":"https://ahmedsamir2010.github.io/en/blog/",
+  "author":{"@type":"Person","name":"Ahmed Samir","url":"https://ahmedsamir2010.github.io/en/"},
+  "blogPost":[
+    {"@type":"BlogPosting","headline":"VLOOKUP explained: step by step, and the errors you will hit","url":"https://ahmedsamir2010.github.io/en/blog/vlookup.html","datePublished":"2026-11-27"},
+    {"@type":"BlogPosting","headline":"How to learn Power BI from scratch in 30 days","url":"https://ahmedsamir2010.github.io/en/blog/power-bi-in-30-days.html","datePublished":"2026-11-27"},
+    {"@type":"BlogPosting","headline":"Power Query vs DAX: the difference in one example","url":"https://ahmedsamir2010.github.io/en/blog/power-query-vs-dax.html","datePublished":"2026-11-27"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Home",
+   "item": "https://ahmedsamir2010.github.io/en/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://ahmedsamir2010.github.io/en/blog/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+<div class="offline-badge">You're offline - saved pages still work</div>
+
+<header class="site-header">
+  <div class="wrap site-header__in">
+    <a class="brand" href="../../en/" aria-label="Ahmed Samir - home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#9DC2D9" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+      </span>
+      <span>Ahmed Samir<small>Excel · Power BI · Data</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="../../en/#courses">Courses</a>
+      <a href="../../en/#quiz">Quiz</a>
+      <a href="../../en/blog/" class="is-active">Blog</a>
+      <a href="../../en/tools.html">Tools</a>
+      <a href="../../en/#contact">Contact</a>
+    </nav>
+    <div class="header-cta">
+      <a class="lang" href="../../" hreflang="ar" lang="ar" title="النسخة العربية">عربي</a>
+      <button class="btn btn--ghost btn--sm install-btn" type="button">Install app</button>
+      <a class="btn btn--sm" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Book a spot</a>
+    </div>
+    <details class="menu">
+      <summary aria-label="Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3B5364" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <div class="menu__panel">
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/#quiz">Quiz</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../en/tools.html">Tools</a>
+        <a href="../../en/#contact">Contact</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+  <section class="article-head section--paper">
+    <div class="wrap">
+      <p class="crumbs"><a href="../">Home</a> / Blog</p>
+      <h1>Blog</h1>
+      <p class="lead">Every article answers one question people actually search for. Written explanations, examples from real files.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="posts">
+        <article class="card post-card" data-reveal>
+          <div class="post-card__meta"><time datetime="2026-11-27">27 Nov 2026</time><i></i><span>8 min</span><i></i><span>Excel</span></div>
+          <h3><a href="vlookup.html">VLOOKUP explained: step by step, and the errors you will hit</a></h3>
+          <p>The syntax, the four arguments, a worked example, why you get #N/A, and when to drop it for XLOOKUP.</p>
+          <a class="more" href="vlookup.html">Read the article</a>
+        </article>
+
+        <article class="card post-card" data-reveal data-reveal-delay="100">
+          <div class="post-card__meta"><time datetime="2026-11-27">27 Nov 2026</time><i></i><span>7 min</span><i></i><span>Power BI</span></div>
+          <h3><a href="power-bi-in-30-days.html">How to learn Power BI from scratch in 30 days</a></h3>
+          <p>A four-week plan, one clear output per week, ending with a full dashboard you can present.</p>
+          <a class="more" href="power-bi-in-30-days.html">Read the article</a>
+        </article>
+
+        <article class="card post-card" data-reveal data-reveal-delay="200">
+          <div class="post-card__meta"><time datetime="2026-11-27">27 Nov 2026</time><i></i><span>6 min</span><i></i><span>DAX</span></div>
+          <h3><a href="power-query-vs-dax.html">Power Query vs DAX: the difference in one example</a></h3>
+          <p>One cleans data before it loads, the other calculates after. Mix the two up and you pay for it twice.</p>
+          <a class="more" href="power-query-vs-dax.html">Read the article</a>
+        </article>
+      </div>
+
+      <div class="contact" style="margin-top:44px;grid-template-columns:1fr" data-reveal>
+        <div>
+          <p class="kicker">The course</p>
+          <h2 style="margin-bottom:8px">Want to learn all of this in order?</h2>
+          <p class="lead" style="margin-bottom:16px">The course takes you from the basics to a full project, with practice files for every part.</p>
+          <a class="btn" href="https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI" target="_blank" rel="noopener">Course details</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__in">
+      <div>
+        <a class="brand" href="../../en/" style="color:var(--paper)">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#22333D" stroke-width="2.4" stroke-linecap="round"><path d="M4 20V13M9.3 20V9M14.6 20V5M20 20V11"/></svg>
+          </span>
+          <span>Ahmed Samir<small style="color:rgba(250,247,241,.6)">Excel · Power BI · Data</small></span>
+        </a>
+        <p style="margin-top:14px;max-width:44ch;font-size:.9rem">Excel and Power BI trainer, data analyst. 7+ years with real business data.</p>
+      </div>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="../../en/">Home</a>
+        <a href="../../en/#courses">Courses</a>
+        <a href="../../en/blog/">Blog</a>
+        <a href="../../" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </div>
+    <div class="foot-note">
+      <span>&copy; <span data-year>2026</span> Ahmed Samir. All rights reserved.</span>
+      <span>Fast, and it works offline after the first visit.</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/js/main.js" defer></script>
+</body>
+</html>
