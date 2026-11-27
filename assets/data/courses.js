@@ -2,140 +2,89 @@
    كورساتي — Courses data
    ---------------------------------------------------------
    ده الملف الوحيد اللي بتعدل فيه لو عايز تضيف أو تغير كورس.
-   كل كورس: id + lang + udemy + ar + en.  سيب udemy فاضي لحد ما اللينك يوصلك.
+   كل كورس: id + lang + delivery + mode + platform + link + start + price + ar + en.
+   delivery: "recorded" = مسجّل، "live" = لايف (أونلاين أو حضوري).
+   mode:     "online" أو "onsite" (حضوري). بيتحسب بس مع delivery: "live".
+   platform: اسم المنصة أو الطريقة، أي نص: "Udemy" أو "Zoom" أو "Teachable" أو "لينك مباشر". اختياري.
+   link:     لينك الحجز أو التسجيل. سيبه فاضي لحد ما يجهز.
+   start:    موعد البداية للكورس اللايف بالشكل ده: "2026-12-20 20:00" (توقيت القاهرة). اختياري.
+   price:    السعر كنص حر، مثلًا "999 جنيه". اختياري.
+   location: مكان الكورس الحضوري كنص حر. اختياري.
    lang: لغة شرح الكورس — "ar" عربي أو "en" إنجليزي. لو الكورس إنجليزي،
          بتكتب المحتوى في ar و en برضه (ar للزوار العرب، en للصفحة الإنجليزية)،
          والموقع بيعلّم على التاب إن الكورس بالإنجليزي.
    status: "draft" = بيانات مؤقتة (بيظهر عليها علامة)، "live" = كورس جاهز.
 
    COURSES_SOON: true = الموقع يعرض "قريبًا" لكل كورس (من غير منهج ولا لينك).
-   لما الكورس يجهز: حط COURSES_SOON = false، اكتب المنهج في modules، وحط لينك udemy.
+   لما الكورس يجهز: حط COURSES_SOON = false، اكتب المنهج في modules، وحط link.
    ========================================================= */
-window.COURSES_SOON = true;
+window.COURSES_SOON = false;
 
 window.COURSES = [
+  
   {
-    id: "excel-powerbi",
+    id: "excel-level-1",
     lang: "ar",
-    status: "draft",
-    udemy: "",
+    status: "live",
+    delivery: "recorded",
+    mode: "online",
+    platform: "youtube",
+    link: "https://www.youtube.com/playlist?list=PLkEPY-SWk1RFZSQb8nMbwKzpPYiocqdyN",
+    start: "",
+    price: "0",
+    location: "egypt",
     ar: {
-      name: "Excel & Power BI: من الصفر للاحتراف",
-      short: "Excel & Power BI",
-      flag: "لينك Udemy هيضاف",
-      summary: "من الشيت الخام لحد Dashboard واقف قدام الإدارة. 6 أجزاء، كل جزء بيبني على اللي قبله، وفي آخر كل جزء تمرين على ملف حقيقي.",
-      level: "من الصفر",
-      parts: "6 + مشروع",
-      format: "فيديو + ملفات",
-      support: "أسئلة على واتساب",
-      modules: [
-        { t: "Excel من الأساس", p: ["تنسيق الشيت وتنظيم البيانات بشكل يصلح للتحليل.", "الدوال اللي بتستخدمها فعليًا: VLOOKUP و XLOOKUP و INDEX/MATCH و SUMIFS و COUNTIFS.", "الجداول (Tables) و PivotTable و Slicers.", "أشهر أخطاء الشيتات اللي بتوقف كل التحليل."] },
-        { t: "Power Query: نضّف مرة، وحدّث بضغطة", p: ["استيراد من Excel و CSV و فولدر كامل مرة واحدة.", "Unpivot، تقسيم الأعمدة، تغيير الأنواع، وإزالة التكرار.", "دمج وضم الجداول (Merge / Append) من غير VLOOKUP.", "Query بتشتغل لوحدها كل شهر بدل الشغل اليدوي."] },
-        { t: "Data Modeling و Power Pivot", p: ["ليه العلاقات أهم من الفلاتر؟", "Star Schema بشكل مبسّط، وجداول الأبعاد والوقائع.", "جدول تاريخ (Date Table) صح من أول مرة."] },
-        { t: "DAX من غير رعب", p: ["Calculated Column و Measure: امتى تستخدم إيه.", "CALCULATE و FILTER وسياق الفلتر (Filter Context).", "Time Intelligence: مقارنة بالشهر اللي فات ونفس الفترة السنة اللي فاتت.", "Measures بتشتغل صح مهما المستخدم فلتر."] },
-        { t: "Power BI: الشكل اللي بيقنع", p: ["اختيار الرسم الصح للسؤال الصح.", "تصميم صفحة نضيفة: ترتيب، ألوان، ومساحات.", "KPIs و Drill-through و Tooltips تفاعلية.", "قصة الصفحة: إيه اللي عايز المدير يشوفه في أول 5 ثواني."] },
-        { t: "المشروع النهائي", p: ["ملف بيانات خام كامل تدخل بيه من أول خطوة.", "تنضيف بـ Power Query، موديل، Measures، وDashboard.", "تسليم الشغل بشكل احترافي + طريقة عرضه."] }
-      ],
-      who: ["بتشتغل على إكسيل كل يوم، وعايز تطلع منه تقارير في دقايق مش ساعات.", "محاسب أو مسؤول مخزون أو مبيعات، وعايز Dashboard بدل ملفات مبعترة.", "طالب أو خريج عايز يدخل تحليل البيانات بملف شغل حقيقي مش شهادة بس."]
+    name: "كورس الاكسل المستوي الاول",
+    short: "كورس الاكسل المستوي الاول",
+    flag: "",
+    summary: "كورس الاكسل المستوي الاول",
+    level: "1",
+    parts: "25",
+    format: "فيديو",
+    support: "نعم",
+    modules: [
+      { t: "إيه هو الإكسل؟ واستخداماته في حياتك اليومية والمهنية.", p: ["إيه هو الإكسل؟ واستخداماته في حياتك اليومية والمهنية."] },
+      { t: "أنواع نسخ Excel وطريقة فتح كل ملف — شرح بسيط وسريع.", p: ["أنواع نسخ Excel وطريقة فتح كل ملف — شرح بسيط وسريع."] },
+      { t: "شرح واجهة Excel بالتفصيل + قائمة File خطوة بخطوة.", p: ["شرح واجهة Excel بالتفصيل + قائمة File خطوة بخطوة."] },
+      { t: "الخلايا في Excel التنقل + الإدخال + أسرار بسيطة للمبتدئين.", p: ["الخلايا في Excel التنقل + الإدخال + أسرار بسيطة للمبتدئين."] },
+      { t: "شرح قائمة Home.", p: ["قائمة Home الجزء الاول التنسيق + النطاق + انواع البيانات.", "قائمة Home الجزء الثاني التنسيق الشرطي + أهم الدوال."] },
+      { t: "شرح قائمة Insert.", p: ["قائمة Insert الجزء الاول الجداول Tables.", "قائمة Insert الجزء الثاني الجداول المحورية Pivot Table.", "قائمة Insert الجزء الثالث الرسومات البيانية Charts.", "قائمة Insert الجزء الرابع اضافة اشكال - صوره - ايقونات."] },
+      { t: "شرح قائمة Formulas.", p: ["قائمة Formulas العمليات الحسابية في الاكسل.", "قائمة Formulas دوال الارقام في الاكسل Number Functions.", "قائمة Formulas دوال النصوص في الاكسل Text Functions.", "قائمة Formulas دوال التاريخ و الوقت في الاكسل Date & Time Functions.", "قائمة Formulas دوال البحث الذكية Vlookup & Xlookup & Filter.", "قائمة Formulas دوال المنطق و الشروط IF & IFS & SWITCH."] },
+      { t: "قائمةPage Layout اعدادات الطباعة في الاكسل.", p: ["قائمةPage Layout اعدادات الطباعة في الاكسل."] },
+      { t: "قائمة View & Review كتابة تعليقات و تغير اسم الشيت في الاكسل.", p: ["قائمة View & Review كتابة تعليقات و تغير اسم الشيت في الاكسل."] },
+      { t: "طرق الحماية في الاكسل.", p: ["طرق الحماية في الاكسل."] },
+      { t: "شرح قائمة Data.", p: ["قائمة Data الترتيب و الفلاتر و عمل قائمة منسدلة و التاكد من صحة البيانات في Excel.", "قائمة Data و الفلاتر المتقدمة في Excel."] },
+      { t: "التنسيق الشرطي Conditional Formatting Excel.", p: ["التنسيق الشرطي Conditional Formatting Excel."] },
+      { t: "أهم اختصارات هتسهل شغلك في Excel.", p: ["أهم اختصارات هتسهل شغلك في Excel."] },
+      { t: "تمرين", p: ["تقرير مبيعات وتحليل بيانات بشكل احترافي وبسيط", "تمرين عملي سريع على Pivot Table والرسوم البيانية"] },
+    ],
+    who: ["مناسب للمبتدئين"]
     },
     en: {
-      name: "Excel & Power BI: zero to pro",
-      short: "Excel & Power BI",
-      flag: "Udemy link coming",
-      summary: "From a raw sheet to a dashboard in front of management. Six parts, each building on the last, each ending with an exercise on a real file.",
-      level: "From zero",
-      parts: "6 + project",
-      format: "Video + files",
-      support: "Questions on WhatsApp",
-      modules: [
-        { t: "Excel, from the ground up", p: ["Formatting a sheet and structuring data so it can actually be analysed.", "The functions you really use: VLOOKUP, XLOOKUP, INDEX/MATCH, SUMIFS, COUNTIFS.", "Tables, PivotTables and Slicers.", "The usual spreadsheet mistakes that quietly stop every analysis."] },
-        { t: "Power Query: clean once, refresh forever", p: ["Import from Excel, CSV, or a whole folder in one go.", "Unpivot, split columns, change types, remove duplicates.", "Merge and append tables instead of VLOOKUP.", "A query that runs itself every month instead of manual work."] },
-        { t: "Data modelling and Power Pivot", p: ["Why relationships matter more than filters.", "Star schema, simply: fact tables and dimension tables.", "A date table done right the first time."] },
-        { t: "DAX without the fear", p: ["Calculated columns vs measures: when to use which.", "CALCULATE, FILTER and filter context.", "Time intelligence: month over month and year over year.", "Measures that stay correct no matter what the user filters."] },
-        { t: "Power BI: the layout that convinces", p: ["Choosing the right visual for the right question.", "Designing a clean page: order, colour, white space.", "KPIs, drill-through and interactive tooltips.", "The story of the page: what a manager should see in the first five seconds."] },
-        { t: "The final project", p: ["A full raw dataset to start from.", "Clean it in Power Query, model it, write the measures, build the dashboard.", "Deliver and present it properly."] }
-      ],
-      who: ["You use Excel every day and want reports out in minutes, not hours.", "You work in finance, inventory or sales and want a dashboard instead of scattered files.", "You are a student or graduate who wants a real portfolio piece, not just a certificate."]
-    }
-  },
-
-  {
-    id: "power-query",
-    lang: "ar",
-    status: "placeholder",
-    udemy: "",
-    ar: {
-      name: "Power Query من الصفر",
-      short: "Power Query",
-      flag: "نموذج مؤقت",
-      summary: "المكان ده محجوز للكورس التاني. ابعتلي اسمه ومنهجه ولينك Udemy، وهيتحول لكورس كامل زي الأول. الأجزاء تحت مجرد هيكل مؤقت.",
-      level: "من الصفر",
-      parts: "4 أجزاء",
-      format: "فيديو + ملفات",
-      support: "أسئلة على واتساب",
-      modules: [
-        { t: "الجزء الأول (هيتحدد)", p: ["محتوى الجزء ده هيجي منك."] },
-        { t: "الجزء التاني (هيتحدد)", p: ["محتوى الجزء ده هيجي منك."] },
-        { t: "الجزء التالت (هيتحدد)", p: ["محتوى الجزء ده هيجي منك."] },
-        { t: "المشروع (هيتحدد)", p: ["مشروع تطبيقي في آخر الكورس."] }
-      ],
-      who: ["العنوان والوصف هنا مؤقتين لحد ما تبعتلي تفاصيل الكورس."]
-    },
-    en: {
-      name: "Power Query from scratch",
-      short: "Power Query",
-      flag: "Placeholder",
-      summary: "This slot is reserved for the second course. Send me its name, curriculum and Udemy link and it becomes a full course like the first one. The parts below are a temporary skeleton.",
-      level: "From zero",
-      parts: "4 parts",
-      format: "Video + files",
-      support: "Questions on WhatsApp",
-      modules: [
-        { t: "Part 1 (to be defined)", p: ["Content for this part comes from you."] },
-        { t: "Part 2 (to be defined)", p: ["Content for this part comes from you."] },
-        { t: "Part 3 (to be defined)", p: ["Content for this part comes from you."] },
-        { t: "Project (to be defined)", p: ["A hands-on project at the end."] }
-      ],
-      who: ["The title and description here are temporary until you send the course details."]
-    }
-  },
-
-  {
-    id: "dax",
-    lang: "ar",
-    status: "placeholder",
-    udemy: "",
-    ar: {
-      name: "DAX للتقارير",
-      short: "DAX",
-      flag: "نموذج مؤقت",
-      summary: "المكان ده محجوز لكورس DAX. نفس الحكاية: ابعت التفاصيل وأنا أظبطها. الهيكل تحت مؤقت.",
-      level: "متوسط",
-      parts: "3 أجزاء",
-      format: "فيديو + ملفات",
-      support: "أسئلة على واتساب",
-      modules: [
-        { t: "الجزء الأول (هيتحدد)", p: ["محتوى الجزء ده هيجي منك."] },
-        { t: "الجزء التاني (هيتحدد)", p: ["محتوى الجزء ده هيجي منك."] },
-        { t: "مشروع (هيتحدد)", p: ["مشروع تطبيقي في آخر الكورس."] }
-      ],
-      who: ["العنوان والوصف هنا مؤقتين لحد ما تبعتلي تفاصيل الكورس."]
-    },
-    en: {
-      name: "DAX for reports",
-      short: "DAX",
-      flag: "Placeholder",
-      summary: "This slot is reserved for a DAX course. Same deal: send the details and I will wire it up. The structure below is temporary.",
-      level: "Intermediate",
-      parts: "3 parts",
-      format: "Video + files",
-      support: "Questions on WhatsApp",
-      modules: [
-        { t: "Part 1 (to be defined)", p: ["Content for this part comes from you."] },
-        { t: "Part 2 (to be defined)", p: ["Content for this part comes from you."] },
-        { t: "Project (to be defined)", p: ["A hands-on project at the end."] }
-      ],
-      who: ["The title and description here are temporary until you send the course details."]
+    name: "Excel Course - Level 1",
+    short: "Excel - Level 1",
+    flag: "",
+    summary: "Excel Course - Level 1",
+    level: "1",
+    parts: "25",
+    format: "video",
+    support: "yes",
+    modules: [
+      { t: "What is Excel? Its uses in your daily and professional life.", p: ["What is Excel? Its uses in your daily and professional life."] },
+      { t: "Types of Excel versions and how to open each file type — a quick and simple guide.", p: ["Types of Excel versions and how to open each file type — a quick and simple guide."] },
+      { t: "A detailed explanation of the Excel interface + a step-by-step guide to the \"File\" menu.", p: ["A detailed explanation of the Excel interface + a step-by-step guide to the \"File\" menu."] },
+      { t: "Cells in Excel: Navigation, data entry, and simple tips for beginners.", p: ["Cells in Excel: Navigation, data entry, and simple tips for beginners."] },
+      { t: "Explaining the \"Home\" menu.", p: ["\"Home\" menu, Part 1: Formatting, ranges, and data types.", "\"Home\" menu, Part 2: Conditional formatting and essential functions."] },
+      { t: "Explaining the \"Insert\" menu.", p: ["\"Insert\" menu, Part 1: Tables.", "\"Insert\" menu, Part 2: Pivot Tables.", "\"Insert\" menu, Part 3: Charts.", "\"Insert\" menu, Part 4: Adding shapes, images, and icons."] },
+      { t: "Explaining the \"Formulas\" menu.", p: ["\"Formulas\" menu: Arithmetic operations in Excel.", "\"Formulas\" menu: Number functions in Excel.", "\"Formulas\" menu: Text functions in Excel.", "\"Formulas\" menu: Date and time functions in Excel.", "\"Formulas\" menu: Smart lookup functions (VLOOKUP, XLOOKUP, and FILTER).", "\"Formulas\" menu: Logical and conditional functions (IF, IFS, and SWITCH)."] },
+      { t: "\"Page Layout\" menu: Print settings in Excel.", p: ["\"Page Layout\" menu: Print settings in Excel."] },
+      { t: "\"View\" & \"Review\" menus: Adding comments and renaming sheets in Excel.", p: ["\"View\" & \"Review\" menus: Adding comments and renaming sheets in Excel."] },
+      { t: "Security methods in Excel.", p: ["Security methods in Excel. # Explaining the 'Data' Tab.", "The 'Data' tab: sorting, filtering, creating drop-down lists, and ensuring data validity in Excel.", "The 'Data' tab and advanced filtering in Excel."] },
+      { t: "Conditional Formatting in Excel.", p: ["Conditional Formatting in Excel."] },
+      { t: "Essential shortcuts to streamline your work in Excel.", p: ["Essential shortcuts to streamline your work in Excel."] },
+      { t: "Exercise", p: ["Creating a professional yet simple sales report and data analysis.", "A quick, practical exercise on Pivot Tables and charts."] },
+    ],
+    who: ["Suitable for beginners"]
     }
   }
 ];

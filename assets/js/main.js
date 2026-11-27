@@ -743,6 +743,50 @@
   }
 
 
+
+  /* ---------- آخر الفيديوهات (من videos.js) ---------- */
+  function initVideos() {
+    var sec = document.querySelector('[data-videos]');
+    var list = window.VIDEOS;
+    if (!sec || !list || !list.length) return;
+    var isEN = (document.documentElement.lang || 'ar').indexOf('en') === 0;
+    var grid = sec.querySelector('[data-videos-grid]');
+    var n = 0;
+    function ytId(u) {
+      var m = /(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([A-Za-z0-9_-]{11})/.exec(String(u || ''));
+      return m ? m[1] : '';
+    }
+    for (var i = 0; i < list.length && n < 6; i++) {
+      var id = ytId(list[i].url || list[i].id);
+      if (!id) continue;
+      n++;
+      var title = (isEN ? (list[i].en || list[i].ar) : (list[i].ar || list[i].en)) || (isEN ? 'Watch the video' : 'شاهد الفيديو');
+      var card = document.createElement('article');
+      card.className = 'vid';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vid__thumb';
+      btn.setAttribute('aria-label', (isEN ? 'Play: ' : 'شغّل: ') + title);
+      btn.setAttribute('data-id', id);
+      btn.innerHTML = '<img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" width="480" height="360">' +
+        '<span class="vid__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>';
+      btn.addEventListener('click', function () {
+        var vid = this.getAttribute('data-id');
+        this.outerHTML = '<div class="vid__thumb"><iframe src="https://www.youtube-nocookie.com/embed/' + vid + '?autoplay=1&rel=0" title="video" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';
+      });
+      var h = document.createElement('h3');
+      h.className = 'vid__t';
+      h.textContent = title;
+      card.appendChild(btn);
+      card.appendChild(h);
+      grid.appendChild(card);
+    }
+    if (!n) return;
+    var ch = sec.querySelector('[data-videos-channel]');
+    if (ch && window.YT_CHANNEL && String(window.YT_CHANNEL).indexOf('http') === 0) { ch.href = window.YT_CHANNEL; ch.hidden = false; }
+    sec.hidden = false;
+  }
+
   /* ---------- 11. كورساتي: تبويبات مبنية على ملف بيانات ---------- */
   function initCourses() {
     var host = document.querySelector('[data-courses]');
@@ -751,23 +795,23 @@
     var isEN = (document.documentElement.lang || 'ar').indexOf('en') === 0;
     var L = isEN ? {
       courseWord: 'The course', level: 'Level', parts: 'Parts', format: 'Format', support: 'Support',
-      who: "Who it's for", cta: 'Course details', ctaSoon: 'Message me on WhatsApp',
-      note: 'The Udemy link is coming. Message me on WhatsApp if you want to start now.',
-      placeholder: 'This course is a temporary placeholder. Send me the name, curriculum and Udemy link and it becomes a full course.',
+      who: "Who it's for", delivery: 'Delivery', start: 'Starts', price: 'Price', place: 'Place', rec: 'Recorded', liveOn: 'Live online', liveOff: 'In person', enroll: function (p) { return p ? 'Enroll on ' + p : 'Enroll now'; }, cta: 'Course details', ctaSoon: 'Message me on WhatsApp',
+      note: 'The enrollment link is coming. Message me on WhatsApp if you want to start now.',
+      placeholder: 'This course is a temporary placeholder. Send me the name, curriculum and enrollment link and it becomes a full course.',
       tabsLabel: 'Courses',
-      taughtIn: 'Arabic audio · Udemy subtitles / translation',
+      taughtIn: 'Taught in Arabic',
       soonFlag: 'Coming soon',
-      soonText: 'This course is still being prepared. Once it is live on Udemy, its curriculum and link show up here.',
+      soonText: 'This course is still being prepared. Once enrollment opens, its curriculum and link show up here.',
       soonCta: 'Message me on WhatsApp to hear first'
     } : {
       courseWord: 'الكورس', level: 'المستوى', parts: 'الأجزاء', format: 'الشكل', support: 'الدعم',
-      who: 'الكورس مناسب لو…', cta: 'اعرف تفاصيل الكورس', ctaSoon: 'كلّمني على واتساب',
-      note: 'لينك Udemy هيضاف قريب. كلّمني على واتساب لو عايز تبدأ دلوقتي.',
-      placeholder: 'الكورس ده نموذج مؤقت. ابعتلي الاسم والمنهج ولينك Udemy وهو يتحول لكورس كامل.',
+      who: 'الكورس مناسب لو…', delivery: 'النوع', start: 'بيبدأ', price: 'السعر', place: 'المكان', rec: 'مسجّل', liveOn: 'لايف أونلاين', liveOff: 'حضوري', enroll: function (p) { return p ? 'احجز على ' + p : 'احجز مكانك'; }, cta: 'اعرف تفاصيل الكورس', ctaSoon: 'كلّمني على واتساب',
+      note: 'لينك الحجز هيضاف قريب. كلّمني على واتساب لو عايز تبدأ دلوقتي.',
+      placeholder: 'الكورس ده نموذج مؤقت. ابعتلي الاسم والمنهج ولينك الحجز وهو يتحول لكورس كامل.',
       tabsLabel: 'الكورسات',
       taughtIn: 'الكورس بالإنجليزي',
       soonFlag: 'قريبًا',
-      soonText: 'الكورس ده لسه بيتجهز. أول ما ينزل على Udemy هتلاقي هنا منهجه ولينكه.',
+      soonText: 'الكورس ده لسه بيتجهز. أول ما الحجز يفتح هتلاقي هنا منهجه ولينكه.',
       soonCta: 'كلّمني على واتساب تعرف أول ما يفتح'
     };
 
@@ -819,7 +863,22 @@
       }).join('');
 
       var whoList = (d.who || []).map(function (x) { return '<li>' + x + '</li>'; }).join('');
-      var hasLink = c.udemy && c.udemy.indexOf('http') === 0;
+      var cLink = c.link || c.udemy || '';
+      var hasLink = cLink.indexOf('http') === 0;
+      var isLive = c.delivery === 'live';
+      var delivLabel = !isLive ? L.rec : (c.mode === 'onsite' ? L.liveOff : L.liveOn);
+      var startTxt = '';
+      if (isLive && c.start) {
+        var sm = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(c.start);
+        if (sm) {
+          var sd = new Date(+sm[1], +sm[2] - 1, +sm[3], +(sm[4] || 0), +(sm[5] || 0));
+          startTxt = sd.toLocaleString(isEN ? 'en-GB' : 'ar-EG-u-nu-latn', sm[4] ? { dateStyle: 'medium', timeStyle: 'short' } : { dateStyle: 'medium' });
+        }
+      }
+      var extraFacts = '<div><span>' + L.delivery + '</span><b>' + delivLabel + (c.platform ? ' · ' + c.platform : '') + '</b></div>' +
+        (startTxt ? '<div><span>' + L.start + '</span><b>' + startTxt + '</b></div>' : '') +
+        (c.mode === 'onsite' && isLive && c.location ? '<div><span>' + L.place + '</span><b>' + c.location + '</b></div>' : '') +
+        (c.price ? '<div><span>' + L.price + '</span><b>' + c.price + '</b></div>' : '');
 
       if (soon) {
         panel.innerHTML =
@@ -850,7 +909,7 @@
           '<div>' +
             '<div class="course-panel__head">' +
               '<h3>' + d.name + '</h3>' +
-              '<span class="course-flag' + (c.status === 'draft' ? ' course-flag--draft' : '') + '">' + (d.flag || '') + '</span>' +
+              (d.flag ? '<span class="course-flag' + (c.status === 'draft' ? ' course-flag--draft' : '') + '">' + d.flag + '</span>' : '') +
               (otherLang ? '<span class="course-flag course-flag--lang">' + L.taughtIn + '</span>' : '') +
             '</div>' +
             '<p class="lead">' + d.summary + '</p>' +
@@ -861,14 +920,14 @@
             '<aside class="course__card">' +
               '<p class="kicker" style="color:var(--sky)">' + L.courseWord + '</p>' +
               '<h3>' + d.short + '</h3>' +
-              '<div class="course__facts">' +
+              '<div class="course__facts">' + extraFacts +
                 '<div><span>' + L.level + '</span><b>' + d.level + '</b></div>' +
                 '<div><span>' + L.parts + '</span><b>' + d.parts + '</b></div>' +
                 '<div><span>' + L.format + '</span><b>' + d.format + '</b></div>' +
                 '<div><span>' + L.support + '</span><b>' + d.support + '</b></div>' +
               '</div>' +
-              '<a class="btn btn--sky btn--full" href="' + (hasLink ? c.udemy : wa) + '" target="_blank" rel="noopener">' +
-                (hasLink ? L.cta : L.ctaSoon) + '</a>' +
+              '<a class="btn btn--sky btn--full" href="' + (hasLink ? cLink : wa) + '" target="_blank" rel="noopener">' +
+                (hasLink ? L.enroll(c.platform) : L.ctaSoon) + '</a>' +
               (hasLink ? '' : '<p class="muted" style="margin:14px 0 0;font-size:.8rem">' + L.note + '</p>') +
             '</aside>' +
             (whoList ? '<div class="card"><h3 style="font-size:1.02rem">' + L.who + '</h3>' +
@@ -910,6 +969,33 @@
     host.innerHTML = '';
     host.appendChild(tabs);
     host.appendChild(panels);
+
+    /* Course structured data: built from courses.js, only for courses that are open */
+    if (!soon) {
+      var base = location.origin && location.origin.indexOf('http') === 0 ? location.origin + '/' : '';
+      var nodes = [];
+      window.COURSES.forEach(function (c) {
+        if (c.status === 'placeholder' || c.status === 'draft') return;
+        var d = c[isEN ? 'en' : 'ar'] || c.ar;
+        if (!d) return;
+        var live = c.delivery === 'live';
+        var mode = live && c.mode === 'onsite' ? 'onsite' : 'online';
+        var inst = { '@type': 'CourseInstance', courseMode: mode };
+        if (live && c.start) { var t = String(c.start).replace(' ', 'T'); inst.startDate = t.length === 10 ? t : t + ':00+02:00'; }
+        if (mode === 'onsite' && c.location) inst.location = { '@type': 'Place', name: c.location };
+        var node = { '@type': 'Course', name: d.name, description: d.summary, inLanguage: (c.lang || 'ar'),
+          provider: { '@type': 'Person', name: 'Ahmed Samir', url: base }, hasCourseInstance: inst };
+        var cl = c.link || c.udemy || '';
+        if (cl.indexOf('http') === 0) node.url = cl;
+        nodes.push(node);
+      });
+      if (nodes.length) {
+        var sc = document.createElement('script');
+        sc.type = 'application/ld+json';
+        sc.textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes });
+        document.head.appendChild(sc);
+      }
+    }
   }
 
   /* ---------- boot ---------- */
@@ -928,6 +1014,7 @@
     initCourses();
     initMiniCard();
     initTools();
+    initVideos();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

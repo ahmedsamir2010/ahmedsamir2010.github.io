@@ -1,5 +1,5 @@
 /* Service worker — الموقع يشتغل من غير نت بعد أول زيارة */
-var VERSION = 'v2.5.2';
+var VERSION = 'v2.8.1';
 var CACHE = 'ahmed-site-' + VERSION;
 
 var CORE = [
@@ -18,6 +18,7 @@ var CORE = [
   './assets/js/main.js',
   './assets/data/courses.js',
   './assets/data/tools.js',
+  './assets/data/videos.js',
   './assets/fonts/alexandria-arabic.woff2',
   './assets/fonts/plex-400-arabic.woff2',
   './assets/fonts/plex-600-arabic.woff2',

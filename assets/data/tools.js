@@ -10,54 +10,37 @@
    ========================================================= */
 window.TOOLS = [
   {
-    id: "sales-template",
-    status: "placeholder",
+    id: "Excel Password Remover",
+    status: "live",
     kind: "free",
     price: "",
-    url: "",
+    url: "https://bit.ly/4v7s3Pt",
     ar: {
-      name: "قالب تحليل مبيعات",
-      desc: "شيت جاهز: تنظيم البيانات، PivotTable و Slicers، وتقرير شهري بيتحدث بضغطة. مناسب لأول شغل تحليل.",
-      tags: ["Excel", "PivotTable"]
+      name: "حذف كلمة سر الشيت",
+      desc: "اداه لحذف كلمة سر شيت الاكسل لو نسيته او لديك ملف قديم تريد فتحه.",
+      tags: ["Excel", "VBA"]
     },
     en: {
-      name: "Sales analysis template",
-      desc: "A ready sheet: tidy data, PivotTables and slicers, and a monthly report you refresh in one click.",
-      tags: ["Excel", "PivotTable"]
+      name: "Excel Password Remover",
+      desc: "A tool for removing the password from an Excel sheet, in case you have forgotten it or need to open an old file.",
+      tags: ["Excel", "VBA"]
     }
   },
   {
     id: "inventory-tracker",
-    status: "placeholder",
+    status: "live",
     kind: "paid",
     price: "",
-    url: "",
+    url: "https://ahmedsamir00003.nzmly.com/l/excelinventory",
     ar: {
       name: "ملف متابعة مخزون",
       desc: "مخزون وحدود إعادة الطلب وحركة الصرف اليومية، بمعادلات جاهزة وتنبيهات للنواقص.",
-      tags: ["Excel", "Inventory"]
+      tags: ["Excel", "Inventory", "VBA"]
     },
     en: {
       name: "Inventory tracker",
       desc: "Stock, reorder points and daily movement, with formulas already wired and low-stock alerts.",
-      tags: ["Excel", "Inventory"]
-    }
-  },
-  {
-    id: "power-query-cleaner",
-    status: "placeholder",
-    kind: "free",
-    price: "",
-    url: "",
-    ar: {
-      name: "Query جاهزة لتنظيف الملفات",
-      desc: "بتستورد فولدر كامل مرة واحدة، توحّد الأعمدة، وتشيل التكرار — وبعدها Refresh بس.",
-      tags: ["Power Query"]
-    },
-    en: {
-      name: "Power Query cleaning kit",
-      desc: "Import a whole folder once, align the columns, drop duplicates, then just hit Refresh.",
-      tags: ["Power Query"]
+      tags: ["Excel", "Inventory", "VBA"]
     }
   }
 ];
