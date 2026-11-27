@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>صانع الكورسات</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;max-width:820px;margin:20px auto;padding:0 14px;background:#faf7f1;color:#22333d;line-height:1.7}
+h1{font-size:24px}h2{font-size:18px;margin:22px 0 4px;border-bottom:2px solid #9dc2d9}label{display:block;margin:10px 0 4px;font-weight:bold}
+input,textarea,select{width:100%;padding:9px;border:1px solid #9aa;border-radius:8px;font:inherit;box-sizing:border-box}
+textarea{min-height:110px}.code{direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:12px;min-height:220px}
+button{padding:10px 18px;border:0;border-radius:8px;background:#3b5364;color:#fff;font:inherit;cursor:pointer;margin:6px 4px 6px 0}
+.box{background:#fff;border:1px solid #ccd;border-radius:10px;padding:12px;margin:14px 0}small{color:#556}.err{color:#b00020;font-weight:bold}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
+</style></head><body>
+<h1>صانع الكورسات</h1>
+<p id="ok" style="background:#ffe9e9;padding:8px;border-radius:8px">لو شايف الرسالة دي باللون الأحمر، يبقى الجافاسكربت مش شغال في المتصفح ده. افتح الملف بـ Chrome أو Edge على الكمبيوتر (مش من جوه تليجرام).</p>
+<p>املا بيانات الكورس واضغط <b>اعمل الكود</b>. هتاخد كود جاهز تنسخه. الملف ده على جهازك بس، مش بيترفع على GitHub.</p>
+
+<h2>1) بيانات عامة</h2>
+<div class="row">
+<div><label>اسم داخلي بالإنجليزي (حروف صغيرة وشرطات)</label><input id="id" dir="ltr" placeholder="excel-live"></div>
+<div><label>لغة شرح الكورس</label><select id="lang"><option value="ar">عربي</option><option value="en">إنجليزي</option></select></div>
+<div><label>الحالة</label><select id="status"><option value="live">جاهز (live)</option><option value="draft">مؤقت (draft)</option></select></div>
+</div>
+<div class="row">
+<div><label>النوع</label><select id="delivery"><option value="recorded">مسجّل</option><option value="live">لايف</option></select></div>
+<div><label>للايف: أونلاين ولا حضوري</label><select id="mode"><option value="online">أونلاين</option><option value="onsite">حضوري</option></select></div>
+</div>
+<div class="row">
+<div><label>اسم المنصة (اختياري: Udemy, Zoom, ...)</label><input id="platform" placeholder="Zoom"></div>
+<div><label>لينك الحجز (اختياري)</label><input id="link" dir="ltr" placeholder="https://..."></div>
+</div>
+<div class="row">
+<div><label>ميعاد البداية للايف (اختياري): 2026-12-20 20:00</label><input id="start" dir="ltr" placeholder="2026-12-20 20:00"></div>
+<div><label>السعر (اختياري)</label><input id="price" placeholder="1500 جنيه"></div>
+<div><label>المكان للحضوري (اختياري)</label><input id="location"></div>
+</div>
+
+<h2>2) المحتوى بالعربي</h2>
+<label>اسم الكورس</label><input id="ar_name" placeholder="Excel & Power BI: من الصفر للاحتراف">
+<label>اسم قصير (بيظهر على التاب)</label><input id="ar_short" placeholder="Excel & Power BI">
+<label>ملخص</label><textarea id="ar_summary"></textarea>
+<div class="row">
+<div><label>المستوى</label><input id="ar_level" placeholder="من الصفر"></div>
+<div><label>عدد الأجزاء</label><input id="ar_parts" placeholder="6 + مشروع"></div>
+<div><label>الشكل</label><input id="ar_format" placeholder="فيديو + ملفات"></div>
+<div><label>الدعم</label><input id="ar_support" placeholder="أسئلة على واتساب"></div>
+</div>
+<label>المنهج: اسم كل جزء في سطر يبدأ بـ # وتحته نقطه في كل سطر</label>
+<textarea id="ar_modules" placeholder="# Excel من الأساس&#10;تنسيق الشيت وتنظيم البيانات.&#10;الدوال المهمة.&#10;# Power Query&#10;استيراد من Excel و CSV."></textarea>
+<label>الكورس مناسب لمين (كل نقطة في سطر)</label><textarea id="ar_who"></textarea>
+
+<h2>3) المحتوى بالإنجليزي (اختياري، لو سبته فاضي هيتنسخ العربي)</h2>
+<label>Course name</label><input id="en_name" dir="ltr">
+<label>Short name</label><input id="en_short" dir="ltr">
+<label>Summary</label><textarea id="en_summary" dir="ltr"></textarea>
+<div class="row">
+<div><label>Level</label><input id="en_level" dir="ltr"></div>
+<div><label>Parts</label><input id="en_parts" dir="ltr"></div>
+<div><label>Format</label><input id="en_format" dir="ltr"></div>
+<div><label>Support</label><input id="en_support" dir="ltr"></div>
+</div>
+<label>Modules (# title, then one point per line)</label><textarea id="en_modules" dir="ltr"></textarea>
+<label>Who it's for (one per line)</label><textarea id="en_who" dir="ltr"></textarea>
+
+<h2>4) اختياري: الصق ملف courses.js الحالي</h2>
+<small>لو لصقت محتوى الملف كله، الأداة هتدخل الكورس الجديد فيه وتديك الملف كامل جاهز تنسخه وتلصقه مكان القديم على GitHub.</small>
+<textarea id="old" class="code" style="min-height:120px"></textarea>
+<label><input type="checkbox" id="open" checked style="width:auto"> شغّل الكورسات (COURSES_SOON = false)</label>
+
+<div><button type="button" id="go">اعمل الكود</button></div>
+<div id="out"></div>
+
+<script>
+window.onerror=function(m,u,l){var o=document.getElementById('out');if(o)o.innerHTML='<p class="err">خطأ: '+m+' (سطر '+l+')</p>'};
+function V(i){return document.getElementById(i).value}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function lines(t){var a=t.replace(/\r/g,'').split('\n'),r=[],i;for(i=0;i<a.length;i++){var x=a[i].replace(/^\s+|\s+$/g,'');if(x)r.push(x)}return r}
+function mods(t){var L=lines(t),m=[],cur=null,i;for(i=0;i<L.length;i++){if(L[i].charAt(0)==='#'){cur={t:L[i].replace(/^#+\s*/,''),p:[]};m.push(cur)}else{if(!cur){cur={t:'',p:[]};m.push(cur)}cur.p.push(L[i])}}return m}
+function q(s){return JSON.stringify(s)}
+function lang(p,fb){
+  function g(k){return V(p+'_'+k).replace(/^\s+|\s+$/g,'')||fb[k]||''}
+  var o={name:g('name'),short:g('short'),flag:'',summary:g('summary'),level:g('level'),parts:g('parts'),format:g('format'),support:g('support')};
+  var mt=V(p+'_modules'),wt=V(p+'_who');
+  o.modules=mods(mt||fb._mt||'');o.who=lines(wt||fb._wt||'');return o}
+function block(d,ind){
+  var s=ind+'    name: '+q(d.name)+',\n'+ind+'    short: '+q(d.short)+',\n'+ind+'    flag: "",\n'+ind+'    summary: '+q(d.summary)+',\n'+ind+'    level: '+q(d.level)+',\n'+ind+'    parts: '+q(d.parts)+',\n'+ind+'    format: '+q(d.format)+',\n'+ind+'    support: '+q(d.support)+',\n'+ind+'    modules: [\n';
+  var i;for(i=0;i<d.modules.length;i++){s+=ind+'      { t: '+q(d.modules[i].t)+', p: ['+d.modules[i].p.map(q).join(', ')+'] },\n'}
+  s+=ind+'    ],\n'+ind+'    who: ['+d.who.map(q).join(', ')+']\n';return s}
+function cp(id){var e=document.getElementById(id);e.focus();e.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(e.value)}catch(y){}}alert('اتنسخ (لو مش اتنسخ: Ctrl+C والنص متحدد)')}
+function gen(){try{gen2()}catch(e){document.getElementById('out').innerHTML='<p class="err">حصلت مشكلة: '+esc(String(e&&e.message||e))+'<br>صوّر الشاشة دي وابعتها.</p>'}}
+function gen2(){
+  var o=document.getElementById('out'),id=V('id').replace(/\s/g,'');
+  if(!id||!/^[a-z0-9-]+$/.test(id)){o.innerHTML='<p class="err">الاسم الداخلي: حروف إنجليزي صغيرة وأرقام وشرطات بس.</p>';return}
+  if(!V('ar_name').replace(/\s/g,'')||!V('ar_short').replace(/\s/g,'')||!mods(V('ar_modules')).length){o.innerHTML='<p class="err">لازم على الأقل اسم الكورس والاسم القصير والمنهج بالعربي.</p>';return}
+  var ar=lang('ar',{}),en=lang('en',{name:ar.name,short:ar.short,summary:ar.summary,level:ar.level,parts:ar.parts,format:ar.format,support:ar.support,_mt:V('ar_modules'),_wt:V('ar_who')});
+  var b='  {\n    id: '+q(id)+',\n    lang: '+q(V('lang'))+',\n    status: '+q(V('status'))+',\n    delivery: '+q(V('delivery'))+',\n    mode: '+q(V('mode'))+',\n    platform: '+q(V('platform').replace(/^\s+|\s+$/g,''))+',\n    link: '+q(V('link').replace(/\s/g,''))+',\n    start: '+q(V('start').replace(/^\s+|\s+$/g,''))+',\n    price: '+q(V('price').replace(/^\s+|\s+$/g,''))+',\n    location: '+q(V('location').replace(/^\s+|\s+$/g,''))+',\n    ar: {\n'+block(ar,'')+'    },\n    en: {\n'+block(en,'')+'    }\n  },\n';
+  var old=V('old'),full='',note='';
+  if(old.replace(/\s/g,'')){
+    var m=/window\.COURSES\s*=\s*\[\s*\n?/.exec(old);
+    if(!m){o.innerHTML='<p class="err">الملف اللي لصقته مفيهوش السطر window.COURSES = [ ، تأكد إنك لصقت courses.js كله.</p>';return}
+    full=old.slice(0,m.index+m[0].length)+'\n'+b+'\n'+old.slice(m.index+m[0].length);
+    if(document.getElementById('open').checked)full=full.replace(/window\.COURSES_SOON\s*=\s*true/,'window.COURSES_SOON = false');
+    note='<div class="box"><b>الملف كامل (الصقه مكان القديم)</b><br><small>على GitHub: افتح assets/data/courses.js، القلم، Ctrl+A، الصق، Commit changes.</small><textarea id="f1" class="code"></textarea><button type="button" id="cpf">انسخ الملف كامل</button></div>';
+  }
+  o.innerHTML='<p style="background:#e6f6e6;padding:8px;border-radius:8px"><b>تمام، الكود جاهز.</b></p>'+note+'<div class="box"><b>بلوك الكورس</b><br><small>الصقه في courses.js بعد السطر <code>window.COURSES = [</code> مباشرة. وتأكد إن السطر اللي قبله <code>window.COURSES_SOON = false;</code></small><textarea id="f2" class="code"></textarea><button type="button" id="cpb">انسخ البلوك</button></div>';
+  document.getElementById('f2').value=b;document.getElementById('cpb').onclick=function(){cp('f2')};
+  if(full){document.getElementById('f1').value=full;document.getElementById('cpf').onclick=function(){cp('f1')}}
+  window._block=b;window._full=full;
+  try{o.scrollIntoView()}catch(x){}
+}
+document.getElementById('go').onclick=gen;
+var okb=document.getElementById('ok');okb.style.background='#e6f6e6';okb.textContent='الأداة شغالة. املا الخانات واضغط اعمل الكود.';
+</script></body></html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>صانع المقالات</title>
+<style>
+body{font-family:Tahoma,Arial,sans-serif;max-width:820px;margin:20px auto;padding:0 14px;background:#faf7f1;color:#22333d;line-height:1.7}
+h1{font-size:24px}label{display:block;margin:12px 0 4px;font-weight:bold}
+input,textarea,select{width:100%;padding:9px;border:1px solid #9aa;border-radius:8px;font:inherit;box-sizing:border-box}
+textarea{min-height:260px;font-family:Consolas,monospace}
+button{padding:10px 18px;border:0;border-radius:8px;background:#3b5364;color:#fff;font:inherit;cursor:pointer;margin:6px 4px 6px 0}
+.box{background:#fff;border:1px solid #ccd;border-radius:10px;padding:12px;margin:14px 0}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#f1f1f1;padding:10px;border-radius:8px;max-height:200px;overflow:auto;font-size:12px}
+small{color:#556}.err{color:#b00020;font-weight:bold}
+</style></head><body>
+<h1>صانع المقالات</h1>
+<p id="ok" style="background:#ffe9e9;padding:8px;border-radius:8px">لو شايف الرسالة دي باللون الأحمر، يبقى الجافاسكربت مش شغال في المتصفح ده. افتح الملف بـ Chrome أو Edge على الكمبيوتر (مش من جوه تليجرام أو واتساب).</p><noscript><p class="err">الجافاسكربت مقفول في المتصفح.</p></noscript>
+<p>املا الخانات، اضغط <b>اعمل المقال</b>، وهتطلعلك 3 حاجات تنسخها أو تنزلها. الملف ده للاستخدام على جهازك بس، مش بيترفع على GitHub.</p>
+<label>عنوان المقال (فيه الكلمة اللي الناس بتبحث عنها)</label><input id="title" placeholder="شرح دالة XLOOKUP في Excel خطوة بخطوة">
+<label>اسم الملف بالإنجليزي (حروف صغيرة وشرطات بس)</label><input id="slug" placeholder="xlookup" dir="ltr">
+<label>وصف قصير لجوجل (من 120 لـ 155 حرف)</label><input id="desc" placeholder="شرح XLOOKUP من الصفر مع أمثلة عملية، والفرق بينها وبين VLOOKUP.">
+<small id="dc"></small>
+<label>الاسم القصير في المسار (مثلا: XLOOKUP)</label><input id="short" placeholder="XLOOKUP">
+<label>القسم</label><select id="cat"><option>Excel</option><option>Power BI</option><option>Power Query</option><option>DAX</option><option>تحليل بيانات</option></select>
+<label>مدة القراءة بالدقايق</label><input id="min" type="number" value="6">
+<label>التاريخ</label><input id="date" type="date">
+<label>نص المقال</label>
+<textarea id="body" placeholder="اكتب فقرة، سطر فاضي، فقرة تانية.
+## عنوان فرعي
+- نقطة
+- نقطة تانية
+### عنوان أصغر
+```
+=XLOOKUP(A2, B:B, C:C)
+```"></textarea>
+<small>الكتابة: سطر فاضي بين الفقرات. ## للعنوان الفرعي. ### للأصغر. - للنقط. ثلاث علامات ``` فوق وتحت الدالة أو الكود. **كلمة** للتغميق.</small>
+<div><button type="button" id="go">اعمل المقال</button></div>
+<div id="out"></div>
+<script>
+window.onerror=function(m,u,l){var o=document.getElementById('out');if(o)o.innerHTML='<p class="err">خطأ: '+m+' (سطر '+l+')</p>'};
+var TPL="<!doctype html>\n<html lang=\"ar\" dir=\"rtl\" class=\"no-js\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"google-site-verification\" content=\"4_H1JjgZYH5lOy0EYrCjrnMQvhvCCH_nH_UwrlkBuJQ\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>@@TITLE@@ | أحمد سمير</title>\n<meta name=\"description\" content=\"@@DESC@@\">\n<meta name=\"robots\" content=\"index,follow,max-image-preview:large\">\n<link rel=\"canonical\" href=\"@@URL@@\">\n<meta name=\"theme-color\" content=\"#3B5364\">\n<meta property=\"og:type\" content=\"article\">\n<meta property=\"og:locale\" content=\"ar_EG\">\n<meta property=\"og:site_name\" content=\"أحمد سمير\">\n<meta property=\"og:title\" content=\"@@TITLE@@\">\n<meta property=\"og:description\" content=\"@@DESC@@\">\n<meta property=\"og:url\" content=\"@@URL@@\">\n<meta property=\"og:image\" content=\"https://ahmedsamir2010.github.io/assets/img/og.png\">\n<meta name=\"twitter:card\" content=\"summary_large_image\">\n<link rel=\"icon\" href=\"../assets/img/favicon.svg\" type=\"image/svg+xml\">\n<link rel=\"apple-touch-icon\" href=\"../assets/img/apple-touch-icon.png\">\n<link rel=\"manifest\" href=\"../manifest.webmanifest\">\n<link rel=\"preload\" href=\"../assets/fonts/alexandria-arabic.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n<link rel=\"preload\" href=\"../assets/fonts/plex-400-arabic.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>\n<link rel=\"stylesheet\" href=\"../assets/css/style.css\">\n<script>document.documentElement.classList.remove('no-js');<\/script>\n<script type=\"application/ld+json\">\n@@LD@@\n<\/script>\n</head>\n<body>\n<a class=\"skip\" href=\"#main\">تخطّي للمحتوى</a>\n<div class=\"progress\" aria-hidden=\"true\"><div class=\"progress__bar\"></div></div>\n\n<header class=\"site-header\">\n  <div class=\"wrap site-header__in\">\n    <a class=\"brand\" href=\"../\" aria-label=\"أحمد سمير\">\n      <span class=\"brand__mark\" aria-hidden=\"true\">\n        <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#9DC2D9\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M4 20V13M9.3 20V9M14.6 20V5M20 20V11\"/></svg>\n      </span>\n      <span>أحمد سمير<small>Excel · Power BI · Data</small></span>\n    </a>\n    <nav class=\"nav\" aria-label=\"التنقل\">\n      <a href=\"../#courses\">كورساتي</a>\n      <a href=\"../#quiz\">اختبر معلوماتك</a>\n      <a class=\"is-active\" href=\"./\">المدونة</a>\n      <a href=\"../tools.html\">أدواتي</a>\n      <a href=\"../#contact\">تواصل</a>\n    </nav>\n    <div class=\"header-cta\">\n      <a class=\"btn btn--sm\" href=\"https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI\" target=\"_blank\" rel=\"noopener\">احجز مكانك</a>\n    </div>\n    <details class=\"menu\">\n      <summary aria-label=\"القائمة\">\n        <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3B5364\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M4 7h16M4 12h16M4 17h16\"/></svg>\n      </summary>\n      <div class=\"menu__panel\">\n        <a href=\"../#courses\">كورساتي</a>\n        <a href=\"../\">الرئيسية</a>\n        <a href=\"./\">كل المقالات</a>\n        <a href=\"../tools.html\">أدواتي</a>\n        <a href=\"../#contact\">تواصل</a>\n      </div>\n    </details>\n  </div>\n</header>\n\n<main id=\"main\">\n  <section class=\"article-head section--paper\">\n    <div class=\"wrap\" style=\"max-width:760px\">\n      <p class=\"crumbs\"><a href=\"../\">الرئيسية</a> / <a href=\"./\">المدونة</a> / @@SHORT@@</p>\n      <h1>@@TITLE@@</h1>\n      <div class=\"article__meta\">\n        <span>أحمد سمير</span><i></i>\n        <time datetime=\"@@DATE@@\">@@DATEAR@@</time><i></i>\n        <span>قراءة @@MIN@@ دقايق</span><i></i>\n        <span>@@CAT@@</span>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"section section--tight\">\n    <div class=\"wrap\">\n      <article class=\"article\">\n@@BODY@@\n        <div class=\"cta-box\">\n          <h3>عايز تتعلم الدوال دي بالترتيب؟</h3>\n          <p>في الكورس بنمشي من أول دالة لحد بناء Dashboard كامل، على ملفات فيها مشاكل زي اللي في شغلك.</p>\n          <a class=\"btn btn--sky\" href=\"https://wa.me/201002063181?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%83%D9%88%D8%B1%D8%B3%20Excel%20%D9%88%20Power%20BI\" target=\"_blank\" rel=\"noopener\">اعرف تفاصيل الكورس</a>\n        </div>\n\n        <div class=\"read-next\">\n          <strong>اقرأ كمان</strong>\n          <a href=\"power-query-vs-dax.html\">الفرق بين Power Query و DAX (بمثال واحد)</a>\n          <a href=\"power-bi-in-30-days.html\">إزاي تتعلم Power BI من الصفر في 30 يوم</a>\n        </div>\n      </article>\n    </div>\n  </section>\n</main>\n\n<footer class=\"site-footer\">\n  <div class=\"wrap\">\n    <div class=\"site-footer__in\">\n      <div>\n        <a class=\"brand\" href=\"../\" style=\"color:var(--paper)\">\n          <span class=\"brand__mark\" aria-hidden=\"true\">\n            <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#22333D\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M4 20V13M9.3 20V9M14.6 20V5M20 20V11\"/></svg>\n          </span>\n          <span>أحمد سمير<small style=\"color:rgba(250,247,241,.6)\">Excel · Power BI · Data</small></span>\n        </a>\n      </div>\n      <nav class=\"foot-links\" aria-label=\"روابط الفوتر\">\n        <a href=\"../\">الرئيسية</a>\n        <a href=\"./\">المدونة</a>\n        <a href=\"../tools.html\">أدواتي</a>\n        <a href=\"../#contact\">تواصل</a>\n        <a href=\"https://www.youtube.com/@ahmedsamir00003\" target=\"_blank\" rel=\"noopener\">يوتيوب</a>\n      </nav>\n    </div>\n    <div class=\"foot-note\">\n      <span>© <span data-year>2026</span> أحمد سمير. كل الحقوق محفوظة.</span>\n    </div>\n  </div>\n</footer>\n<script src=\"../assets/js/main.js\" defer><\/script>\n</body>\n</html>\n";
+var AR=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+var BASE='https://ahmedsamir2010.github.io';
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inl(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function attr(t){return t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+function conv(src){
+  var lines=src.replace(/\r/g,'').split('\n'),out=[],para=[],ul=[],code=null;
+  function fp(){if(para.length){out.push('        <p>'+inl(para.join(' '))+'</p>');para=[]}}
+  function fu(){if(ul.length){out.push('        <ul>\n'+ul.map(function(x){return '          <li>'+inl(x)+'</li>'}).join('\n')+'\n        </ul>');ul=[]}}
+  lines.forEach(function(l){
+    if(code!==null){ if(l.trim()==='```'){out.push('        <pre><code>'+esc(code.join('\n'))+'</code></pre>');code=null}else code.push(l);return}
+    if(l.trim()==='```'){fp();fu();code=[];return}
+    if(/^### /.test(l)){fp();fu();out.push('        <h3>'+inl(l.slice(4))+'</h3>')}
+    else if(/^## /.test(l)){fp();fu();out.push('        <h2>'+inl(l.slice(3))+'</h2>')}
+    else if(/^- /.test(l)){fp();ul.push(l.slice(2))}
+    else if(l.trim()===''){fp();fu()}
+    else{fu();para.push(l.trim())}
+  });
+  fp();fu();if(code!==null)out.push('        <pre><code>'+esc(code.join('\n'))+'</code></pre>');
+  return out.join('\n');
+}
+function cp(id){var e=document.getElementById(id);e.focus();e.select();var ok=false;try{ok=document.execCommand('copy')}catch(x){}if(!ok&&navigator.clipboard){try{navigator.clipboard.writeText(e.value)}catch(y){}}alert('اتنسخ (لو مش اتنسخ: Ctrl+C والنص متحدد)')}
+function dl(name,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+(function(){var n=new Date(),m=n.getMonth()+1,dd=n.getDate();document.getElementById('date').value=n.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd})();
+document.getElementById('desc').oninput=function(){document.getElementById('dc').textContent='الطول: '+this.value.length+' حرف'};
+function gen(){
+  try{ gen2() }catch(e){ showErr(e) }
+}
+function showErr(e){document.getElementById('out').innerHTML='<p class="err">حصلت مشكلة: '+esc(String(e&&e.message||e))+'<br>صوّر الشاشة دي وابعتها.</p>'}
+function gen2(){
+  function V(i){return document.getElementById(i).value}
+  var t=V('title').trim(),sl=V('slug').trim(),d=V('desc').trim(),sh=V('short').trim()||t,mn=V('min')||'5',c=V('cat'),dt=V('date'),b=V('body');
+  var o=document.getElementById('out');
+  if(!t||!sl||!d||!b.trim()||!dt){o.innerHTML='<p class="err">كمّل كل الخانات.</p>';return}
+  if(!/^[a-z0-9-]+$/.test(sl)){o.innerHTML='<p class="err">اسم الملف: حروف إنجليزي صغيرة وأرقام وشرطات بس.</p>';return}
+  var p=dt.split('-'),dar=parseInt(p[2],10)+' '+AR[parseInt(p[1],10)-1]+' '+p[0];
+  var url=BASE+'/blog/'+sl+'.html';
+  var ld=JSON.stringify([{"@context":"https://schema.org","@type":"BlogPosting","headline":t,"description":d,"inLanguage":"ar","datePublished":dt,"dateModified":dt,"author":{"@type":"Person","name":"أحمد سمير","url":BASE+"/"},"publisher":{"@type":"Person","name":"أحمد سمير","url":BASE+"/"},"mainEntityOfPage":{"@type":"WebPage","@id":url},"image":BASE+"/assets/img/og.png"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":BASE+"/"},{"@type":"ListItem","position":2,"name":"المدونة","item":BASE+"/blog/"},{"@type":"ListItem","position":3,"name":t,"item":url}]}],null,1);
+  var ldBlocks=ld.replace(/^\[/,'').replace(/\]$/,'');
+  var parts=JSON.parse(ld);
+  var ldText=parts.map(function(x){return JSON.stringify(x,null,1)}).join('\n<\/script>\n<scr'+'ipt type="application/ld+json">\n');
+  var html=TPL.split('@@TITLE@@').join(attr(t)).split('@@DESC@@').join(attr(d)).split('@@URL@@').join(url).split('@@SHORT@@').join(esc(sh)).split('@@DATEAR@@').join(dar).split('@@DATE@@').join(dt).split('@@MIN@@').join(mn).split('@@CAT@@').join(esc(c)).split('@@LD@@').join(ldText).split('@@BODY@@').join(conv(b));
+  var short1=d.length>130?d.slice(0,127)+'...':d;
+  var card='        <article class="card post-card" data-reveal>\n          <div class="post-card__meta"><time datetime="'+dt+'">'+dar+'</time><i></i><span>'+mn+' دقايق</span><i></i><span>'+esc(c)+'</span></div>\n          <h3><a href="'+sl+'.html">'+esc(t)+'</a></h3>\n          <p>'+esc(d)+'</p>\n          <a class="more" href="'+sl+'.html">اقرأ المقال</a>\n        </article>\n';
+  var sm='  <url>\n    <loc>'+url+'</loc>\n    <lastmod>'+dt+'</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>\n';
+  window._html=html;window._sl=sl;
+  o.innerHTML='<div class="box"><b>1) ملف المقال</b><br><button type="button" id="dlb">نزّل '+sl+'.html</button> <small>لو التنزيل مشتغلش: انسخ النص ده كله والصقه في Notepad واحفظه باسم '+sl+'.html (Encoding: UTF-8).</small><br><textarea id="c0" style="min-height:120px;direction:ltr;text-align:left"></textarea><button type="button" id="cp0">انسخ نص الملف</button><br><small>حطه في فولدر blog على GitHub.</small></div>'
+   +'<div class="box"><b>2) كارت المقال لصفحة المدونة</b> <small>الصقه في blog/index.html جوه &lt;div class="posts"&gt; بعد أول سطر، قبل أول مقال.</small><br><textarea id="c1" style="min-height:130px;direction:ltr;text-align:left"></textarea><button type="button" id="cp1">انسخ</button></div>'
+   +'<div class="box"><b>3) سطر الـ sitemap</b> <small>الصقه في sitemap.xml قبل السطر &lt;/urlset&gt; الأخير.</small><br><textarea id="c2" style="min-height:110px;direction:ltr;text-align:left"></textarea><button type="button" id="cp2">انسخ</button></div>';
+  document.getElementById('c0').value=html;try{o.insertAdjacentHTML('afterbegin','<p style="background:#e6f6e6;padding:8px;border-radius:8px"><b>تمام، المقال جاهز.</b> انزل تحت: فيه 3 صناديق.</p>');o.scrollIntoView()}catch(x){}
+  document.getElementById('c1').value=card;document.getElementById('c2').value=sm;
+  document.getElementById('cp0').onclick=function(){cp('c0')};document.getElementById('cp1').onclick=function(){cp('c1')};document.getElementById('cp2').onclick=function(){cp('c2')};
+  document.getElementById('dlb').onclick=function(){try{dl(sl+'.html',html)}catch(e){alert('التنزيل مشتغلش، انسخ النص من الصندوق تحت.')}};
+}
+document.getElementById('go').onclick=gen;var okb=document.getElementById('ok');okb.style.background='#e6f6e6';okb.textContent='الأداة شغالة. املا الخانات واضغط اعمل المقال.';
+</script></body></html>
