@@ -1,5 +1,5 @@
 /* Service worker — الموقع يشتغل من غير نت بعد أول زيارة */
-var VERSION = 'v2.5.1';
+var VERSION = 'v2.5.2';
 var CACHE = 'ahmed-site-' + VERSION;
 
 var CORE = [
